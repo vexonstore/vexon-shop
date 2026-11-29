@@ -790,6 +790,9 @@ h2 svg { color: var(--accent); margin-inline-end: 4px; }
   color: #fff;
 }
 .dock .main { color: rgba(40, 46, 60, .72); }
+/* نمایش یک دسته: بخش‌های صفحه‌ی اصلی پنهان می‌شوند و فقط محصولات دسته نشان داده می‌شود */
+body.cat-mode .hero, body.cat-mode #slider, body.cat-mode #promo, body.cat-mode #profile, body.cat-mode #home-top { display: none !important; }
+nav.tabs { margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -811,13 +814,20 @@ h2 svg { color: var(--accent); margin-inline-end: 4px; }
 -->
 <script id="site-content" type="application/json">
 {
-  "brand": { "name": "VEXON", "sub": "STORE" },
+  "brand": {
+    "name": "VEXON",
+    "sub": "STORE"
+  },
   "bot": "https://t.me/VEXONXBot",
   "currency": "هزار تومان",
   "hero": {
     "title": "فروشگاه دیجیتال VEXON",
     "text": "فیلترشکن با اشتراک نامحدود و گیفت‌های تلگرامی، با تحویل سریع. سفارش و پرداخت از داخل ربات انجام می‌شود.",
-    "badges": ["تحویل سریع", "پشتیبانی در ربات", "پرداخت کارت به کارت"]
+    "badges": [
+      "تحویل سریع",
+      "پشتیبانی در ربات",
+      "پرداخت کارت به کارت"
+    ]
   },
   "slider": {
     "category": "vpn",
@@ -831,11 +841,47 @@ h2 svg { color: var(--accent); margin-inline-end: 4px; }
       "note": "اشتراک نامحدود؛ انتخاب مدت و تعداد کاربر",
       "cta": "🛒 خرید در ربات",
       "items": [
-        { "title": "🗓 یک‌ماهه", "sub": "۲ کاربر · نامحدود", "price": 210 },
-        { "title": "🗓 یک‌ماهه", "sub": "۳ کاربر · نامحدود", "price": 228, "old": 260, "badge": "تخفیف" },
-        { "title": "🗓 دوماهه", "sub": "۱ کاربر · نامحدود", "price": 295 },
-        { "title": "🗓 دوماهه", "sub": "۲ کاربر · نامحدود", "price": 310, "old": 350, "badge": "پرفروش", "tags": ["bestseller"] },
-        { "title": "🗓 دوماهه", "sub": "۳ کاربر · نامحدود", "price": 329 }
+        {
+          "title": "🗓 یک‌ماهه",
+          "sub": "۲ کاربر · نامحدود",
+          "price": 210
+        },
+        {
+          "title": "🗓 یک‌ماهه",
+          "sub": "۳ کاربر · نامحدود",
+          "price": 228,
+          "old": 260,
+          "badge": "تخفیف"
+        },
+        {
+          "title": "🗓 دوماهه",
+          "sub": "۱ کاربر · نامحدود",
+          "price": 295
+        },
+        {
+          "title": "🗓 دوماهه",
+          "sub": "۲ کاربر · نامحدود",
+          "price": 310,
+          "old": 350,
+          "badge": "پرفروش",
+          "tags": [
+            "bestseller"
+          ]
+        },
+        {
+          "title": "🗓 دوماهه",
+          "sub": "۳ کاربر · نامحدود",
+          "price": 329
+        },
+        {
+          "title": "🗓 یک‌ماهه",
+          "sub": "۱ کاربر · نامحدود (پرفروش)",
+          "price": 119,
+          "link": "https://t.me/VEXONXBot?start=P883BF0AC",
+          "tags": [
+            "bestseller"
+          ]
+        }
       ]
     },
     {
@@ -844,17 +890,70 @@ h2 svg { color: var(--accent); margin-inline-end: 4px; }
       "note": "گیفت به کانال یا گروه مورد نظر شما ارسال می‌شود",
       "cta": "🎁 خرید در ربات",
       "items": [
-        { "title": "گیفت عروسک خرس 🧸", "price": 99 },
-        { "title": "گیفت قلب بنفش 💝", "price": 99 },
-        { "title": "گیفت کادو / هدیه 🎁", "price": 135 },
-        { "title": "گیفت گل 🌹", "price": 135 },
-        { "title": "گیفت کیک تولد 🎂", "price": 255, "old": 290, "badge": "تخفیف" },
-        { "title": "گیفت دسته گل 💐", "price": 255 },
-        { "title": "گیفت موشک 🚀", "price": 255 },
-        { "title": "گیفت شامپاین 🍾", "price": 255 },
-        { "title": "گیفت انگشتر 💍", "price": 485, "badge": "ویژه", "tags": ["featured"] },
-        { "title": "گیفت الماس 💎", "price": 485, "tags": ["featured"] },
-        { "title": "گیفت جام / کاپ 🏆", "price": 485 }
+        {
+          "title": "گیفت عروسک خرس 🧸",
+          "price": 99,
+          "link": "https://t.me/VEXONXBot?start=P4FD42116"
+        },
+        {
+          "title": "گیفت قلب بنفش 💝",
+          "price": 99,
+          "link": "https://t.me/VEXONXBot?start=P4E6A0AEF"
+        },
+        {
+          "title": "گیفت کادو / هدیه 🎁",
+          "price": 135,
+          "link": "https://t.me/VEXONXBot?start=P2765EB9D"
+        },
+        {
+          "title": "گیفت گل 🌹",
+          "price": 135,
+          "link": "https://t.me/VEXONXBot?start=P8078993E"
+        },
+        {
+          "title": "گیفت کیک تولد 🎂",
+          "price": 255,
+          "old": 290,
+          "badge": "تخفیف",
+          "link": "https://t.me/VEXONXBot?start=PD89E1EDE"
+        },
+        {
+          "title": "گیفت دسته گل 💐",
+          "price": 255,
+          "link": "https://t.me/VEXONXBot?start=P6591B898"
+        },
+        {
+          "title": "گیفت موشک 🚀",
+          "price": 255,
+          "link": "https://t.me/VEXONXBot?start=P8A4B144C"
+        },
+        {
+          "title": "گیفت شامپاین 🍾",
+          "price": 255,
+          "link": "https://t.me/VEXONXBot?start=P96B4EC37"
+        },
+        {
+          "title": "گیفت انگشتر 💍",
+          "price": 485,
+          "badge": "ویژه",
+          "tags": [
+            "featured"
+          ],
+          "link": "https://t.me/VEXONXBot?start=P4E9FCA49"
+        },
+        {
+          "title": "گیفت الماس 💎",
+          "price": 485,
+          "tags": [
+            "featured"
+          ],
+          "link": "https://t.me/VEXONXBot?start=P15F2FA32"
+        },
+        {
+          "title": "گیفت جام / کاپ 🏆",
+          "price": 485,
+          "link": "https://t.me/VEXONXBot?start=P9883899E"
+        }
       ]
     },
     {
@@ -863,11 +962,49 @@ h2 svg { color: var(--accent); margin-inline-end: 4px; }
       "note": "خرید استارز تلگرام؛ تعداد را از داخل ربات انتخاب کنید",
       "cta": "⭐ خرید در ربات",
       "items": [
-        { "title": "۵۰ استارز", "price": null },
-        { "title": "۱۰۰ استارز", "price": null },
-        { "title": "۲۵۰ استارز", "price": null, "tags": ["new"] },
-        { "title": "۵۰۰ استارز", "price": null },
-        { "title": "۱۰۰۰ استارز", "price": null }
+        {
+          "title": "۵۰ استارز",
+          "price": 250000,
+          "link": "https://t.me/VEXONXBot?start=P8BE66AA8",
+          "unit": "تومان"
+        },
+        {
+          "title": "۱۰۰ استارز",
+          "price": 500000,
+          "link": "https://t.me/VEXONXBot?start=PA2E1E6A9",
+          "unit": "تومان"
+        },
+        {
+          "title": "۲۵۰ استارز",
+          "price": 1250000,
+          "tags": [
+            "new"
+          ],
+          "unit": "تومان"
+        },
+        {
+          "title": "۵۰۰ استارز",
+          "price": 2500000,
+          "link": "https://t.me/VEXONXBot?start=P5796CB39",
+          "unit": "تومان"
+        },
+        {
+          "title": "۱۰۰۰ استارز",
+          "price": 5000000,
+          "unit": "تومان"
+        },
+        {
+          "title": "۱۵۰ استارز",
+          "price": 750000,
+          "link": "https://t.me/VEXONXBot?start=P8238B40E",
+          "unit": "تومان"
+        },
+        {
+          "title": "۲۰۰ استارز",
+          "price": 1000000,
+          "link": "https://t.me/VEXONXBot?start=P6B1A8181",
+          "unit": "تومان"
+        }
       ]
     },
     {
@@ -876,8 +1013,37 @@ h2 svg { color: var(--accent); margin-inline-end: 4px; }
       "note": "اشتراک اکانت‌های هوش مصنوعی؛ انتخاب مدت از داخل ربات",
       "cta": "🤖 خرید در ربات",
       "items": [
-        { "title": "اشتراک یک‌ماهه", "sub": "اکانت اشتراکی", "price": null },
-        { "title": "اشتراک سه‌ماهه", "sub": "اکانت اشتراکی", "price": null, "tags": ["new"] }
+        {
+          "title": "اشتراک یک‌ماهه",
+          "sub": "اکانت اشتراکی",
+          "price": null
+        },
+        {
+          "title": "اشتراک سه‌ماهه",
+          "sub": "اکانت اشتراکی",
+          "price": null,
+          "tags": [
+            "new"
+          ]
+        },
+        {
+          "title": "اکانت Claude AI کلاد (یکماهه)",
+          "price": 5850000,
+          "link": "https://t.me/VEXONXBot?start=PB702BCEE",
+          "unit": "تومان"
+        },
+        {
+          "title": "اکانت ChatGPT (یکماهه)",
+          "price": 3800000,
+          "link": "https://t.me/VEXONXBot?start=P102B713D",
+          "unit": "تومان"
+        },
+        {
+          "title": "اکانت جمینای gemini (یکماهه)",
+          "price": 2100000,
+          "link": "https://t.me/VEXONXBot?start=P37735FAA",
+          "unit": "تومان"
+        }
       ]
     },
     {
@@ -886,8 +1052,25 @@ h2 svg { color: var(--accent); margin-inline-end: 4px; }
       "note": "اکانت اشتراکی Spotify Premium؛ انتخاب مدت از داخل ربات",
       "cta": "🎧 خرید در ربات",
       "items": [
-        { "title": "اشتراک یک‌ماهه", "sub": "اکانت اشتراکی", "price": null },
-        { "title": "اشتراک سه‌ماهه", "sub": "اکانت اشتراکی", "price": null, "tags": ["new"] }
+        {
+          "title": "اشتراک یک‌ماهه",
+          "sub": "اکانت اشتراکی",
+          "price": null
+        },
+        {
+          "title": "اشتراک سه‌ماهه",
+          "sub": "اکانت اشتراکی",
+          "price": null,
+          "tags": [
+            "new"
+          ]
+        },
+        {
+          "title": "اکانت اسپاتیفای Spotify",
+          "price": 998000,
+          "link": "https://t.me/VEXONXBot?start=P28B6BE2A",
+          "unit": "تومان"
+        }
       ]
     },
     {
@@ -896,25 +1079,78 @@ h2 svg { color: var(--accent); margin-inline-end: 4px; }
       "note": "اکانت اشتراکی SoundCloud؛ انتخاب مدت از داخل ربات",
       "cta": "☁️ خرید در ربات",
       "items": [
-        { "title": "اشتراک یک‌ماهه", "sub": "اکانت اشتراکی", "price": null },
-        { "title": "اشتراک سه‌ماهه", "sub": "اکانت اشتراکی", "price": null }
+        {
+          "title": "اشتراک یک‌ماهه",
+          "sub": "اکانت اشتراکی",
+          "price": null
+        },
+        {
+          "title": "اشتراک سه‌ماهه",
+          "sub": "اکانت اشتراکی",
+          "price": null
+        },
+        {
+          "title": "اکانت ساندکلود SoundCloud (یکماهه)",
+          "price": 500000,
+          "link": "https://t.me/VEXONXBot?start=PC4E23E80",
+          "unit": "تومان"
+        }
       ]
     },
     {
       "id": "premium",
-      "label": "💎 تلگرام پرمیوم",
+      "label": "💠 Telegram Premium",
       "note": "اشتراک تلگرام پرمیوم؛ انتخاب مدت از داخل ربات",
       "cta": "💎 خرید در ربات",
       "items": [
-        { "title": "پرمیوم یک‌ماهه", "price": null },
-        { "title": "پرمیوم سه‌ماهه", "price": null, "tags": ["new"] },
-        { "title": "پرمیوم یک‌ساله", "price": null }
+        {
+          "title": "پرمیوم یک‌ماهه",
+          "price": null
+        },
+        {
+          "title": "پرمیوم سه‌ماهه",
+          "price": null,
+          "tags": [
+            "new"
+          ]
+        },
+        {
+          "title": "پرمیوم یک‌ساله",
+          "price": null
+        },
+        {
+          "title": "⭐️ 3 months",
+          "price": 3500000,
+          "link": "https://t.me/VEXONXBot?start=P7BBBD174",
+          "unit": "تومان"
+        },
+        {
+          "title": "⭐️ 6 months",
+          "price": 4700000,
+          "link": "https://t.me/VEXONXBot?start=PBA2AFD3D",
+          "unit": "تومان"
+        },
+        {
+          "title": "⭐️ 12 months",
+          "price": 8200000,
+          "link": "https://t.me/VEXONXBot?start=PA8EA0A50",
+          "unit": "تومان"
+        }
       ]
     }
   ],
   "dock": [
-    { "icon": "🏠", "label": "خانه", "link": "#top" },
-    { "icon": "🛒", "label": "محصولات", "main": true, "link": "#shop" },
+    {
+      "icon": "🏠",
+      "label": "خانه",
+      "link": "#top"
+    },
+    {
+      "icon": "🛒",
+      "label": "محصولات",
+      "main": true,
+      "link": "#shop"
+    },
     {
       "icon": "💬",
       "label": "پشتیبانی",
@@ -924,7 +1160,10 @@ h2 svg { color: var(--accent); margin-inline-end: 4px; }
         "title": "پشتیبانی",
         "text": "برای سوال، مشکل یا پیگیری سفارش با پشتیبانی در تماس باشید.",
         "buttons": [
-          { "label": "ارسال پیام به پشتیبانی", "link": "https://t.me/Fenadiin" }
+          {
+            "label": "ارسال پیام به پشتیبانی",
+            "link": "https://t.me/Fenadiin"
+          }
         ]
       }
     },
@@ -937,7 +1176,10 @@ h2 svg { color: var(--accent); margin-inline-end: 4px; }
         "title": "کانال فروشگاه VEXON",
         "text": "آخرین اطلاعیه‌ها، تخفیف‌ها و موجودی جدید را در کانال دنبال کنید.",
         "buttons": [
-          { "label": "ورود به کانال", "link": "https://t.me/VEXONX_Stor" }
+          {
+            "label": "ورود به کانال",
+            "link": "https://t.me/VEXONX_Stor"
+          }
         ]
       }
     }
@@ -946,36 +1188,103 @@ h2 svg { color: var(--accent); margin-inline-end: 4px; }
     "enabled": true,
     "title": "",
     "subtitle": "",
-    "button": { "label": "", "link": "" },
+    "button": {
+      "label": "",
+      "link": ""
+    },
     "image": "https://vexonstore.github.io/vexon-shop/banner-600x160-rebuilt.png"
   },
   "footerText": "© VEXON STORE",
   "footerLinks": [
-    { "label": "درباره ما", "link": "#p/about" },
-    { "label": "تماس با ما", "link": "#p/contact" },
-    { "label": "راهنمای خرید", "link": "#p/guide" },
-    { "label": "سؤالات متداول", "link": "#p/faq" },
-    { "label": "قوانین و مقررات", "link": "#p/terms" },
-    { "label": "حریم خصوصی", "link": "#p/privacy" },
-    { "label": "شرایط بازگشت وجه", "link": "#p/refund" },
-    { "label": "ضمانت محصولات", "link": "#p/warranty" },
-    { "label": "وبلاگ", "link": "#p/blog" },
-    { "label": "کانال فروشگاه", "link": "https://t.me/VEXONX_Stor" },
-    { "label": "ربات فروشگاه", "link": "https://t.me/VEXONXBot" }
+    {
+      "label": "درباره ما",
+      "link": "#p/about"
+    },
+    {
+      "label": "تماس با ما",
+      "link": "#p/contact"
+    },
+    {
+      "label": "راهنمای خرید",
+      "link": "#p/guide"
+    },
+    {
+      "label": "سؤالات متداول",
+      "link": "#p/faq"
+    },
+    {
+      "label": "قوانین و مقررات",
+      "link": "#p/terms"
+    },
+    {
+      "label": "حریم خصوصی",
+      "link": "#p/privacy"
+    },
+    {
+      "label": "شرایط بازگشت وجه",
+      "link": "#p/refund"
+    },
+    {
+      "label": "ضمانت محصولات",
+      "link": "#p/warranty"
+    },
+    {
+      "label": "وبلاگ",
+      "link": "#p/blog"
+    },
+    {
+      "label": "کانال فروشگاه",
+      "link": "https://t.me/VEXONX_Stor"
+    },
+    {
+      "label": "ربات فروشگاه",
+      "link": "https://t.me/VEXONXBot"
+    }
   ],
   "advantages": [
-    { "icon": "⚡", "title": "تحویل سریع", "text": "سفارش شما پس از تأیید پرداخت، از داخل ربات تحویل داده می‌شود." },
-    { "icon": "💬", "title": "پشتیبانی در ربات", "text": "برای سؤال یا پیگیری سفارش، از طریق پشتیبانی در تماس باشید." },
-    { "icon": "💳", "title": "پرداخت آسان", "text": "پرداخت کارت به کارت از داخل ربات انجام می‌شود." },
-    { "icon": "∞", "title": "اشتراک نامحدود", "text": "اشتراک‌های نامحدود با انتخاب مدت و تعداد کاربر." }
+    {
+      "icon": "⚡",
+      "title": "تحویل سریع",
+      "text": "سفارش شما پس از تأیید پرداخت، از داخل ربات تحویل داده می‌شود."
+    },
+    {
+      "icon": "💬",
+      "title": "پشتیبانی در ربات",
+      "text": "برای سؤال یا پیگیری سفارش، از طریق پشتیبانی در تماس باشید."
+    },
+    {
+      "icon": "💳",
+      "title": "پرداخت آسان",
+      "text": "پرداخت کارت به کارت از داخل ربات انجام می‌شود."
+    },
+    {
+      "icon": "∞",
+      "title": "اشتراک نامحدود",
+      "text": "اشتراک‌های نامحدود با انتخاب مدت و تعداد کاربر."
+    }
   ],
   "testimonials": [],
   "faq": [
-    { "q": "چطور خرید کنم؟", "a": "محصول موردنظرتان را انتخاب کنید و روی دکمه‌ی «خرید در ربات» بزنید تا وارد ربات فروشگاه شوید. سفارش و پرداخت از داخل ربات انجام می‌شود." },
-    { "q": "پرداخت چطور انجام می‌شود؟", "a": "پرداخت به‌صورت کارت به کارت از داخل ربات انجام می‌شود." },
-    { "q": "بعد از پرداخت، سفارشم کجا تحویل داده می‌شود؟", "a": "سفارش شما پس از تأیید پرداخت، از طریق ربات برای شما ارسال می‌شود." },
-    { "q": "گیفت تلگرام به کجا ارسال می‌شود؟", "a": "گیفت به کانال یا گروه موردنظر شما ارسال می‌شود. آیدی یا لینک مقصد را هنگام سفارش وارد کنید." },
-    { "q": "مشکلی در سفارشم پیش آمد، چه کنم؟", "a": "با پشتیبانی در تلگرام (@Fenadiin) یا از داخل ربات در تماس باشید." }
+    {
+      "q": "چطور خرید کنم؟",
+      "a": "محصول موردنظرتان را انتخاب کنید و روی دکمه‌ی «خرید در ربات» بزنید تا وارد ربات فروشگاه شوید. سفارش و پرداخت از داخل ربات انجام می‌شود."
+    },
+    {
+      "q": "پرداخت چطور انجام می‌شود؟",
+      "a": "پرداخت به‌صورت کارت به کارت از داخل ربات انجام می‌شود."
+    },
+    {
+      "q": "بعد از پرداخت، سفارشم کجا تحویل داده می‌شود؟",
+      "a": "سفارش شما پس از تأیید پرداخت، از طریق ربات برای شما ارسال می‌شود."
+    },
+    {
+      "q": "گیفت تلگرام به کجا ارسال می‌شود؟",
+      "a": "گیفت به کانال یا گروه موردنظر شما ارسال می‌شود. آیدی یا لینک مقصد را هنگام سفارش وارد کنید."
+    },
+    {
+      "q": "مشکلی در سفارشم پیش آمد، چه کنم؟",
+      "a": "با پشتیبانی در تلگرام (@Fenadiin) یا از داخل ربات در تماس باشید."
+    }
   ],
   "blog": [],
   "pages": {
@@ -988,11 +1297,22 @@ h2 svg { color: var(--accent); margin-inline-end: 4px; }
     },
     "contact": {
       "title": "تماس با ما",
-      "body": ["برای پشتیبانی، سؤال یا پیگیری سفارش، از راه‌های زیر با ما در تماس باشید."],
+      "body": [
+        "برای پشتیبانی، سؤال یا پیگیری سفارش، از راه‌های زیر با ما در تماس باشید."
+      ],
       "links": [
-        { "label": "پشتیبانی در تلگرام", "link": "https://t.me/Fenadiin" },
-        { "label": "ربات فروشگاه", "link": "https://t.me/VEXONXBot" },
-        { "label": "کانال فروشگاه", "link": "https://t.me/VEXONX_Stor" }
+        {
+          "label": "پشتیبانی در تلگرام",
+          "link": "https://t.me/Fenadiin"
+        },
+        {
+          "label": "ربات فروشگاه",
+          "link": "https://t.me/VEXONXBot"
+        },
+        {
+          "label": "کانال فروشگاه",
+          "link": "https://t.me/VEXONX_Stor"
+        }
       ]
     },
     "guide": {
@@ -1036,7 +1356,9 @@ h2 svg { color: var(--accent); margin-inline-end: 4px; }
     },
     "blog": {
       "title": "وبلاگ",
-      "body": ["مطالب آموزشی و اخبار فروشگاه به‌زودی در این بخش منتشر می‌شود."]
+      "body": [
+        "مطالب آموزشی و اخبار فروشگاه به‌زودی در این بخش منتشر می‌شود."
+      ]
     }
   },
   "emptyText": "موردی پیدا نشد"
@@ -1055,6 +1377,7 @@ h2 svg { color: var(--accent); margin-inline-end: 4px; }
     </div>
   </header>
 
+  <nav class="tabs" aria-label="دسته‌ها" id="tabs"></nav>
   <section class="hero" aria-label="معرفی">
     <h1 id="hero-title"></h1>
     <p id="hero-text"></p>
@@ -1067,7 +1390,6 @@ h2 svg { color: var(--accent); margin-inline-end: 4px; }
   <div id="home-top"></div>
 
   <input class="search" id="q" type="search" placeholder="جستجوی محصول…" aria-label="جستجوی محصول">
-  <nav class="tabs" aria-label="دسته‌ها" id="tabs"></nav>
   <main id="catalog"></main>
 
   <section id="page" hidden></section>
@@ -1752,6 +2074,7 @@ function card(it, cat) {
 }
 
 function renderCatalog() {
+  document.body.classList.toggle('cat-mode', current !== 'all');
   const q = $('#q').value.trim().toLowerCase();
   let html = '';
   for (const c of C.categories) {
@@ -1873,7 +2196,7 @@ function route() {
   if (authRoute_()) return;
   const m = location.hash.match(/^#p\/([\w-]+)/);
   const page = $('#page');
-  const HOME = ['.hero', '#profile', '#promo', '#slider', '#home-top', '#home-bottom'];
+  const HOME = ['.hero', '#profile', '#promo', '#slider', '#tabs', '#home-top', '#home-bottom'];
   const SHOP = ['#q', '#tabs', '#catalog'];
   const setParts = visible => {
     [...HOME, ...SHOP].forEach(sel => {
@@ -1934,6 +2257,10 @@ $('#tabs').addEventListener('click', e => {
   current = btn.dataset.id;
   renderTabs();
   renderCatalog();
+  if (location.hash !== '#shop') {
+    location.hash = '#shop';
+  }
+  setTimeout(() => $('#tabs').scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
 });
 
 $('#q').addEventListener('input', renderCatalog);
