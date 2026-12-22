@@ -59,6 +59,10 @@ summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .prod { background: rgba(6,14,36,.6); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; margin-bottom: 8px; }
 .hidden { display: none !important; }
 
+.meta { color: var(--muted); font-size: 12.5px; }
+.bar-row { display:grid; grid-template-columns: 52px 1fr auto; gap:8px; align-items:center; font-size:12px; margin:6px 0; }
+.bar { height:10px; border-radius:99px; background: rgba(6,14,36,.7); overflow:hidden; border:1px solid var(--line); }
+.bar i { display:block; height:100%; background: linear-gradient(90deg, #0866f5, #27c8ff); border-radius:99px; }
 /* آیکون‌ها */
 svg.i { display:block; }
 .ic svg.i, .sc .ic svg.i { color:#fff; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
@@ -194,9 +198,42 @@ button.link { background:none; color: var(--accent2); padding: 4px 2px; font-wei
         <button type="button" class="sc" data-go="reports"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>گزارش‌ها</button>
         <button type="button" class="sc" data-go="payments"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span>پرداخت‌ها</button>
         <button type="button" class="sc" data-go="content"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>تنظیمات</button>
+        <button type="button" class="sc" data-go="support"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-4.6A8 8 0 1 1 21 12z"/></svg></span>پیام مشتری‌ها</button>
+        <button type="button" class="sc" data-go="audit"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>گزارش فعالیت</button>
       </div>
       <div class="sec-h"><h2>آخرین سفارش‌ها</h2><button type="button" class="link" id="home-all">مشاهده همه</button></div>
       <div id="home-recent"></div>
+    </div>
+
+    <div id="tab-report" class="hidden">
+      <section class="glass">
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">گزارش فروش</h2><button type="button" class="tab" id="rp-reload">بارگذاری دوباره</button></div>
+        <div class="stats2" style="margin-top:12px">
+          <div class="glass stat"><div class="n" id="rp-today">—</div><div class="t">امروز</div><div class="sub" id="rp-today-n"></div></div>
+          <div class="glass stat"><div class="n" id="rp-week">—</div><div class="t">۷ روز گذشته</div><div class="sub" id="rp-week-n"></div></div>
+          <div class="glass stat"><div class="n" id="rp-all">—</div><div class="t">کل فروش تأییدشده</div><div class="sub" id="rp-all-n"></div></div>
+          <div class="glass stat"><div class="n" id="rp-pend">—</div><div class="t">در انتظار بررسی</div></div>
+        </div>
+        <h2>فروش ۱۴ روز اخیر</h2>
+        <div id="rp-daily"></div>
+        <div class="row" style="margin-top:12px"><button type="button" id="rp-csv">دریافت خروجی CSV سفارش‌ها</button><span class="msg" id="rp-msg"></span></div>
+      </section>
+    </div>
+
+    <div id="tab-support" class="hidden">
+      <section class="glass">
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">پیام مشتری‌ها</h2><button type="button" class="tab" id="sp-reload">بارگذاری دوباره</button></div>
+        <p class="hint" id="sp-count"></p>
+        <div id="sp-list"></div>
+      </section>
+    </div>
+
+    <div id="tab-audit" class="hidden">
+      <section class="glass">
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">گزارش فعالیت مدیر</h2><button type="button" class="tab" id="au-reload">بارگذاری دوباره</button></div>
+        <p class="hint">۱۰۰ عملیات آخر، جدیدترین بالا</p>
+        <div id="au-list"></div>
+      </section>
     </div>
 
     <div id="tab-content" class="hidden">
@@ -542,7 +579,7 @@ async function login() {
 }
 
 function showTab(name) {
-  ['home', 'content', 'products', 'orders'].forEach(t => $('#tab-' + t).classList.toggle('hidden', t !== name));
+  ['home', 'content', 'products', 'orders', 'report', 'support', 'audit'].forEach(t => $('#tab-' + t).classList.toggle('hidden', t !== name));
   document.querySelectorAll('.nav-btn[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -805,7 +842,9 @@ async function goPending() {
 function handleGo(k) {
   if (k === 'products') return showTab('products');
   if (k === 'orders' || k === 'customers') { showTab('orders'); return loadOrders(); }
-  if (k === 'reports') { showTab('home'); return $('#chart-card').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  if (k === 'reports') { showTab('report'); return loadReport(); }
+  if (k === 'support') { showTab('support'); return loadSupport(); }
+  if (k === 'audit') { showTab('audit'); return loadAudit(); }
   if (k === 'payments' || k === 'pending') { closeSheet(); return goPending(); }
   if (k === 'content') return showTab('content');
   if (k === 'shortcuts') return $('#shortcuts').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -831,6 +870,94 @@ document.addEventListener('click', e => {
     const c = window.__chart;
     if (c) $('#chart-info').textContent = c.labels[i] + ': ' + fmtMoney(c.values[i]);
   }
+});
+
+/* ---------- مرحله ۱: گزارش فروش، خروجی CSV، پیام مشتری‌ها، گزارش فعالیت ---------- */
+async function loadReport() {
+  const msg = $('#rp-msg');
+  setMsg(msg, '', true);
+  try {
+    const r = await post({ adminAction: 'salesReport', password: PASSWORD });
+    if (!r.ok) return setMsg(msg, 'خطا: ' + (ERRORS[r.error] || r.error), false);
+    const x = r.report;
+    $('#rp-today').textContent = fmtMoney(x.todayRevenue); $('#rp-today-n').textContent = x.todayCount + ' سفارش';
+    $('#rp-week').textContent = fmtMoney(x.weekRevenue); $('#rp-week-n').textContent = x.weekCount + ' سفارش';
+    $('#rp-all').textContent = fmtMoney(x.allRevenue); $('#rp-all-n').textContent = x.allCount + ' سفارش';
+    $('#rp-pend').textContent = x.pending;
+    const max = Math.max.apply(null, r.daily.map(d => d.total).concat([1]));
+    $('#rp-daily').innerHTML = r.daily.map(d =>
+      `<div class="bar-row"><span>${esc(d.day.slice(5))}</span><div class="bar"><i style="width:${(d.total / max * 100).toFixed(1)}%"></i></div><b>${esc(fmtMoney(d.total))}</b></div>`
+    ).join('');
+  } catch (err) {
+    setMsg(msg, 'اتصال برقرار نشد.', false);
+  }
+}
+
+async function downloadCsv() {
+  const msg = $('#rp-msg');
+  setMsg(msg, 'در حال آماده‌سازی فایل...', true);
+  try {
+    const r = await post({ adminAction: 'ordersCsv', password: PASSWORD });
+    if (!r.ok) return setMsg(msg, 'خطا در دریافت خروجی.', false);
+    const blob = new Blob([r.csv], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'orders_' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setMsg(msg, 'فایل دانلود شد.', true);
+  } catch (err) {
+    setMsg(msg, 'دانلود ناموفق بود.', false);
+  }
+}
+
+async function loadSupport() {
+  try {
+    const r = await post({ adminAction: 'supportList', password: PASSWORD });
+    if (!r.ok) return $('#sp-count').textContent = 'خطا: ' + (ERRORS[r.error] || r.error);
+    const open = r.tickets.filter(t => t.status === 'open').length;
+    $('#sp-count').textContent = r.tickets.length + ' پیام، ' + open + ' باز';
+    $('#sp-list').innerHTML = r.tickets.map(t => `
+      <div class="prod">
+        <div class="row" style="justify-content:space-between"><b>${esc(t.ticketId)}</b><span class="badge ${t.status === 'open' ? 'pending' : 'completed'}">${t.status === 'open' ? 'باز' : 'بسته'}</span></div>
+        <div class="meta">${t.username ? '@' + esc(t.username) : esc(t.userId)} · ${esc(fmtDate(t.createdAt))}${t.hasFile ? ' · فایل ضمیمه دارد' : ''}</div>
+        <div style="margin:6px 0; white-space:pre-wrap">${esc(t.text || '(بدون متن)')}</div>
+        ${t.status === 'open' ? `<button type="button" class="tab" data-close="${esc(t.ticketId)}">بستن پیام</button>` : ''}
+      </div>`).join('') || '<p class="hint">پیامی ثبت نشده.</p>';
+  } catch (err) {
+    $('#sp-count').textContent = 'اتصال برقرار نشد.';
+  }
+}
+
+async function closeTicket(id) {
+  if (!confirm('این پیام بسته شود؟')) return;
+  const r = await post({ adminAction: 'supportClose', password: PASSWORD, ticketId: id });
+  if (!r.ok) return alert('خطا: ' + (ERRORS[r.error] || r.error));
+  loadSupport();
+}
+
+async function loadAudit() {
+  try {
+    const r = await post({ adminAction: 'auditList', password: PASSWORD });
+    if (!r.ok) return $('#au-list').innerHTML = '<p class="hint">خطا در دریافت گزارش.</p>';
+    $('#au-list').innerHTML = r.rows.map(x => `
+      <div class="prod">
+        <div class="row" style="justify-content:space-between"><b>${esc(x.action)}</b><span class="meta">${esc(fmtDate(x.time))}</span></div>
+        <div class="meta">${esc(x.detail)}</div>
+      </div>`).join('') || '<p class="hint">هنوز عملیاتی ثبت نشده.</p>';
+  } catch (err) {
+    $('#au-list').innerHTML = '<p class="hint">اتصال برقرار نشد.</p>';
+  }
+}
+
+$('#rp-reload').addEventListener('click', loadReport);
+$('#rp-csv').addEventListener('click', downloadCsv);
+$('#sp-reload').addEventListener('click', loadSupport);
+$('#au-reload').addEventListener('click', loadAudit);
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-close]');
+  if (c) closeTicket(c.dataset.close);
 });
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(function () {});
