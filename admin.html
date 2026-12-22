@@ -56,6 +56,7 @@ summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
     <div class="tabs">
       <button type="button" class="tab on" data-tab="content">محتوای سایت</button>
       <button type="button" class="tab" data-tab="products">محصولات</button>
+      <button type="button" class="tab" data-tab="orders">سفارش‌ها</button>
     </div>
 
     <div id="tab-content">
@@ -131,6 +132,27 @@ summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
         <div class="row" style="margin-top:10px"><button id="create-btn" type="button">افزودن محصول</button><span id="create-msg" class="msg"></span></div>
       </section>
     </div>
+
+    <div id="tab-orders" class="hidden">
+      <section>
+        <h2>سفارش‌ها</h2>
+        <div class="grid2">
+          <div><label for="ord-status">وضعیت</label><select id="ord-status"><option value="">همه</option></select></div>
+          <div><label for="ord-search">جستجو (شناسه، نام کاربری، محصول، آیدی)</label><input type="text" id="ord-search"></div>
+        </div>
+        <div class="row" style="margin-top:8px"><button id="ord-reload" type="button" class="tab">بارگذاری دوباره</button><span id="ord-msg" class="msg"></span></div>
+        <div id="ord-list" style="margin-top:10px"></div>
+      </section>
+      <section id="ord-detail" class="hidden">
+        <h2>جزئیات سفارش <span id="d-id"></span></h2>
+        <div id="d-info" class="hint" style="white-space:pre-line"></div>
+        <label for="d-status">تغییر وضعیت</label>
+        <div class="row"><select id="d-status" style="max-width:260px"></select><button type="button" id="d-status-save">ذخیره وضعیت</button><span id="d-status-msg" class="msg"></span></div>
+        <label for="d-link">لینک اشتراک برای ارسال به مشتری</label>
+        <textarea id="d-link" rows="2" placeholder="https://..."></textarea>
+        <div class="row" style="margin-top:8px"><button type="button" id="d-send">ارسال لینک به مشتری</button><span id="d-send-msg" class="msg"></span></div>
+      </section>
+    </div>
   </div>
 </main>
 
@@ -144,7 +166,9 @@ const PAGE_KEYS = [
 const ERRORS = {
   unauthorized: 'رمز درست نیست', product_not_found: 'محصول پیدا نشد', invalid_name: 'نام نامعتبر است',
   invalid_price: 'قیمت نامعتبر است', invalid_old_price: 'قیمت قبلی نامعتبر است', invalid_tags: 'برچسب‌ها نامعتبرند',
-  invalid_stock: 'موجودی باید عدد صحیح باشد', invalid_category: 'بخش نامعتبر است', content_too_large: 'متن خیلی طولانی است'
+  invalid_stock: 'موجودی باید عدد صحیح باشد', invalid_category: 'بخش نامعتبر است', content_too_large: 'متن خیلی طولانی است',
+  invalid_status: 'وضعیت نامعتبر است', order_not_found: 'سفارش پیدا نشد', invalid_link: 'لینک نامعتبر است',
+  order_not_latest: 'این سفارش آخرین سفارش تأییدشده‌ی مشتری نیست'
 };
 let PASSWORD = '';
 let CATEGORIES = [];
@@ -356,8 +380,8 @@ async function login() {
 
 document.querySelectorAll('.tab[data-tab]').forEach(btn => btn.addEventListener('click', () => {
   document.querySelectorAll('.tab[data-tab]').forEach(b => b.classList.toggle('on', b === btn));
-  $('#tab-content').classList.toggle('hidden', btn.dataset.tab !== 'content');
-  $('#tab-products').classList.toggle('hidden', btn.dataset.tab !== 'products');
+  ['content', 'products', 'orders'].forEach(t => $('#tab-' + t).classList.toggle('hidden', btn.dataset.tab !== t));
+  if (btn.dataset.tab === 'orders') loadOrders();
 }));
 $('#login-btn').addEventListener('click', login);
 $('#pass').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
@@ -368,6 +392,120 @@ document.addEventListener('click', e => {
   const btn = e.target.closest('.save-prod');
   if (btn) saveProduct(btn);
 });
+
+/* ---------- سفارش‌ها ---------- */
+const ORDER_STATUS = { pending: 'در انتظار پرداخت', confirmed: 'تأیید شده', shipped: 'ارسال شده', completed: 'تکمیل شده', cancelled: 'لغو شده', rejected: 'رد شده' };
+let ORDERS = [];
+let CURRENT = null;
+
+const fmtDate = iso => { if (!iso) return ''; try { return new Date(iso).toLocaleString('fa-IR', { timeZone: 'Asia/Tehran' }); } catch (e) { return iso; } };
+const fmtMoney = n => Number(n || 0).toLocaleString('fa-IR') + ' تومان';
+
+async function loadOrders() {
+  const msg = $('#ord-msg');
+  setMsg(msg, 'در حال بارگذاری...', true);
+  try {
+    const r = await post({ adminAction: 'orders', password: PASSWORD });
+    if (!r.ok) return setMsg(msg, 'خطا: ' + errText(r.error), false);
+    ORDERS = r.orders || [];
+    const opts = (r.statuses || []).map(s => `<option value="${esc(s)}">${esc(ORDER_STATUS[s] || s)}</option>`).join('');
+    const sel = $('#ord-status');
+    if (!sel.dataset.ready) { sel.insertAdjacentHTML('beforeend', opts); sel.dataset.ready = '1'; }
+    $('#d-status').innerHTML = opts;
+    renderOrders();
+    setMsg(msg, ORDERS.length + ' سفارش', true);
+  } catch (e) {
+    setMsg(msg, 'اتصال برقرار نشد.', false);
+  }
+}
+
+function renderOrders() {
+  const st = $('#ord-status').value;
+  const q = $('#ord-search').value.trim().toLowerCase();
+  const list = ORDERS.filter(o =>
+    (!st || o.status === st) &&
+    (!q || [o.orderId, o.username, o.customerName, o.productName, o.userId].join(' ').toLowerCase().includes(q)));
+  $('#ord-list').innerHTML = list.length ? list.map(o => `
+    <div class="prod" data-oid="${esc(o.orderId)}" style="cursor:pointer">
+      <div><b>${esc(o.orderId)}</b> · ${esc(ORDER_STATUS[o.status] || o.status)}${o.hasLink ? ' · 🔗 لینک دارد' : ''}</div>
+      <div class="hint">${esc(o.productName)} · ${esc(fmtMoney(o.total))} · ${o.username ? '@' + esc(o.username) : esc(o.userId)} · ${esc(fmtDate(o.createdAt))}</div>
+    </div>`).join('') : '<p class="hint">سفارشی پیدا نشد.</p>';
+}
+
+function openOrder(oid) {
+  CURRENT = ORDERS.find(o => o.orderId === oid);
+  if (!CURRENT) return;
+  $('#ord-detail').classList.remove('hidden');
+  $('#d-id').textContent = CURRENT.orderId;
+  $('#d-info').textContent = [
+    'مشتری: ' + (CURRENT.customerName || '-') + (CURRENT.username ? ' (@' + CURRENT.username + ')' : ''),
+    'آیدی: ' + CURRENT.userId,
+    'محصول: ' + CURRENT.productName,
+    'مبلغ: ' + fmtMoney(CURRENT.total),
+    'تاریخ: ' + fmtDate(CURRENT.createdAt),
+    'جزئیات: ' + (CURRENT.details || '-')
+  ].join('\n');
+  $('#d-status').value = CURRENT.status;
+  $('#d-link').value = '';
+  setMsg($('#d-status-msg'), '', true);
+  setMsg($('#d-send-msg'), '', true);
+  $('#ord-detail').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function saveOrderStatus() {
+  const msg = $('#d-status-msg');
+  if (!CURRENT) return;
+  const status = $('#d-status').value;
+  $('#d-status-save').disabled = true;
+  try {
+    const r = await post({ adminAction: 'setOrderStatus', password: PASSWORD, orderId: CURRENT.orderId, status });
+    if (r.ok) {
+      CURRENT.status = status;
+      const o = ORDERS.find(x => x.orderId === CURRENT.orderId);
+      if (o) o.status = status;
+      renderOrders();
+    }
+    setMsg(msg, r.ok ? 'وضعیت ذخیره شد.' : 'خطا: ' + errText(r.error), !!r.ok);
+  } catch (e) {
+    setMsg(msg, 'اتصال برقرار نشد.', false);
+  } finally {
+    $('#d-status-save').disabled = false;
+  }
+}
+
+async function sendOrderLink() {
+  const msg = $('#d-send-msg');
+  if (!CURRENT) return;
+  const link = $('#d-link').value.trim();
+  if (!link) return setMsg(msg, 'لینک را وارد کنید.', false);
+  if (!confirm('این لینک برای مشتری ارسال شود؟')) return;
+  $('#d-send').disabled = true;
+  setMsg(msg, 'در حال ارسال...', true);
+  try {
+    const r = await post({ adminAction: 'sendLink', password: PASSWORD, orderId: CURRENT.orderId, link });
+    if (r.ok) {
+      $('#d-link').value = '';
+      setMsg(msg, 'لینک ارسال شد.', true);
+      loadOrders();
+    } else {
+      setMsg(msg, 'خطا: ' + errText(r.error), false);
+    }
+  } catch (e) {
+    setMsg(msg, 'اتصال برقرار نشد.', false);
+  } finally {
+    $('#d-send').disabled = false;
+  }
+}
+
+$('#ord-reload').addEventListener('click', loadOrders);
+$('#ord-status').addEventListener('change', renderOrders);
+$('#ord-search').addEventListener('input', renderOrders);
+$('#ord-list').addEventListener('click', e => {
+  const box = e.target.closest('[data-oid]');
+  if (box) openOrder(box.dataset.oid);
+});
+$('#d-status-save').addEventListener('click', saveOrderStatus);
+$('#d-send').addEventListener('click', sendOrderLink);
 </script>
 </body>
 </html>
