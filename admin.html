@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1f5bdc">
+<meta name="theme-color" content="#060c1d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VEXON">
 <link rel="manifest" href="manifest.json">
@@ -12,43 +12,150 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>پنل مدیریت VEXON</title>
 <style>
-:root { --bg:#f4f7fc; --card:#fff; --line:#dde4f0; --text:#1d2433; --muted:#6b7385; --accent:#1f5bdc; --ok:#1a7f4b; --err:#b42318; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f1420; --card:#171f30; --line:#2a3550; --text:#e8edf8; --muted:#9aa5bd; --accent:#6ea0ff; --ok:#4ad08a; --err:#ff8a80; } }
-:root[data-theme="dark"] { --bg:#0f1420; --card:#171f30; --line:#2a3550; --text:#e8edf8; --muted:#9aa5bd; --accent:#6ea0ff; --ok:#4ad08a; --err:#ff8a80; }
+@font-face { font-family: 'Racama'; src: url('fonts/Racama.otf') format('opentype'); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0020-007E, U+00A0-00FF; }
+@font-face { font-family: 'Peyda'; src: url('fonts/Peyda-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF, U+060C; }
+@font-face { font-family: 'Peyda'; src: url('fonts/Peyda-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Peyda'; src: url('fonts/Peyda-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Peyda'; src: url('fonts/Peyda-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Peyda'; src: url('fonts/Peyda-ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Peyda'; src: url('fonts/Peyda-Black.woff2') format('woff2'); font-weight: 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+:root { --bg:#070d20; --bg2:#0b1530; --glass:rgba(15,35,75,.62); --glass2:rgba(12,28,62,.5); --line:rgba(96,150,255,.18);
+  --text:#f4f7ff; --muted:#8d9bb8; --accent:#0866f5; --accent2:#168bff; --cyan:#27c8ff; --ok:#12c99a; --warn:#f5b942; --err:#ff536b; }
 * { box-sizing: border-box; }
-body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, Tahoma, sans-serif; font-size:15px; line-height:1.8; }
-main { max-width: 860px; margin: 0 auto; padding: 16px; }
-h1 { font-size: 20px; margin: 8px 0 14px; }
-h2 { font-size: 16px; margin: 0 0 8px; }
-section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
-label { display:block; font-weight:700; margin: 10px 0 4px; font-size: 14px; }
+html, body { background: var(--bg); }
+body { margin:0; color:var(--text); font-family: 'Racama', 'Peyda', Tahoma, system-ui, sans-serif; font-size:15px; line-height:1.7; min-height:100vh; padding-bottom: 96px;
+  background: radial-gradient(900px 480px at 90% -12%, rgba(8,102,245,.28), transparent 70%), radial-gradient(700px 400px at -10% 40%, rgba(39,200,255,.10), transparent 70%), var(--bg); }
+.glass { background: linear-gradient(150deg, rgba(24,52,108,.72), rgba(9,22,52,.66)); border: 1px solid var(--line); border-radius: 22px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.06); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+header.top { position: sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:10px; padding: 12px 16px; background: rgba(7,13,32,.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom:1px solid var(--line); }
+.ttl { font-weight:800; font-size:18px; }
+.top-actions { display:flex; gap:8px; }
+.icon-btn { position:relative; width:40px; height:40px; border-radius:14px; padding:0; display:grid; place-items:center; font-size:18px; background: var(--glass2); border:1px solid var(--line); color: var(--text); }
+.dot { display:none; position:absolute; top:6px; left:6px; width:9px; height:9px; border-radius:50%; background: var(--err); box-shadow: 0 0 10px var(--err); }
+.dot.show { display:block; }
+main { max-width: 760px; margin: 0 auto; padding: 16px; }
+h2 { font-size: 16px; margin: 0 0 8px; font-weight:800; }
+section { background: linear-gradient(150deg, rgba(24,52,108,.72), rgba(9,22,52,.66)); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 14px 34px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.06); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding: 16px; margin-bottom: 16px; }
+label { display:block; font-weight:700; margin: 10px 0 4px; font-size: 13.5px; color: var(--muted); }
 .hint { color: var(--muted); font-size: 12.5px; margin: 0 0 6px; }
 input[type=text], input[type=password], textarea, select {
-  width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--text);
-  border-radius: 10px; padding: 9px 10px; font: inherit; font-size: 14px;
+  width: 100%; border: 1px solid var(--line); background: rgba(6,14,36,.7); color: var(--text);
+  border-radius: 14px; padding: 10px 12px; font: inherit; font-size: 14px;
 }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent2); box-shadow: 0 0 0 3px rgba(22,139,255,.2); }
+input[type=checkbox] { accent-color: var(--accent2); }
 textarea { min-height: 96px; resize: vertical; }
-button { font: inherit; border: 0; border-radius: 12px; padding: 10px 18px; background: var(--accent); color:#fff; font-weight:700; cursor:pointer; }
-button.tab { background: transparent; color: var(--muted); border: 1px solid var(--line); }
-button.tab.on { background: var(--accent); color:#fff; border-color: var(--accent); }
+button { font: inherit; border: 0; border-radius: 14px; padding: 10px 18px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color:#fff; font-weight:800; cursor:pointer; box-shadow: 0 8px 20px rgba(8,102,245,.3); transition: transform .15s, box-shadow .2s; }
+button:hover { box-shadow: 0 10px 26px rgba(8,102,245,.45); }
+button:active { transform: scale(.97); }
+button.tab { background: var(--glass2); color: var(--text); border: 1px solid var(--line); box-shadow:none; }
 button:disabled { opacity: .5; cursor: default; }
 .row { display:flex; gap:8px; align-items:center; flex-wrap: wrap; }
-.tabs { display:flex; gap:8px; margin-bottom: 12px; flex-wrap: wrap; }
 .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.msg { font-weight:700; font-size: 14px; }
+.msg { font-weight:700; font-size: 13.5px; }
 .msg.ok { color: var(--ok); } .msg.err { color: var(--err); }
 details { border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 8px; }
 summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
-.prod { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; }
+.prod { background: rgba(6,14,36,.6); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; margin-bottom: 8px; }
 .hidden { display: none !important; }
-@media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+
+/* آیکون‌ها */
+svg.i { display:block; }
+.ic svg.i, .sc .ic svg.i { color:#fff; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
+.nav-btn svg.i { margin: 0 auto; }
+.nav-btn.plus svg.i { color:#fff; }
+.icon-btn svg.i { color: var(--text); }
+.lk { display:inline-block; vertical-align:-2px; color: var(--accent2); }
+/* داشبورد */
+.stats2 { display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:14px; }
+.stat-sales { grid-column: 1 / -1; padding:18px; overflow:hidden; position:relative;
+  background: linear-gradient(135deg, #0866f5 0%, #1347c9 45%, #0b2a7a 100%); border-color: rgba(120,180,255,.35); }
+.stat-sales .lbl { opacity:.85; font-size:13px; }
+.stat-sales .big { font-size:26px; font-weight:900; margin:2px 0; }
+.stat-sales .big small { font-size:13px; font-weight:700; opacity:.85; margin-right:6px; }
+.stat-sales .chg { font-size:12.5px; font-weight:700; }
+.stat-sales .chg.up { color:#9ff5d8; } .stat-sales .chg.down { color:#ffc1c9; }
+.spark { position:absolute; left:0; bottom:0; width:100%; height:56px; opacity:.55; }
+.stat { padding:14px; }
+.stat .n { font-size:22px; font-weight:900; }
+.stat .t { font-size:12.5px; color: var(--muted); }
+.stat .sub { font-size:12px; color: var(--muted); margin-top:4px; }
+.stat .sub b { color: var(--warn); }
+.ic { width:44px; height:44px; border-radius:15px; display:grid; place-items:center; font-size:20px; margin-bottom:8px;
+  background: linear-gradient(145deg, #3aa2ff, #0866f5); box-shadow: 0 10px 20px rgba(8,102,245,.45), inset 0 1px 0 rgba(255,255,255,.4); }
+.chart-card { padding:16px; margin-bottom:16px; }
+.seg { display:flex; background: rgba(6,14,36,.7); border:1px solid var(--line); border-radius:14px; padding:3px; gap:2px; }
+.seg button { padding:5px 12px; font-size:12.5px; background:none; color: var(--muted); box-shadow:none; border-radius:11px; }
+.seg button.on { background: linear-gradient(135deg, var(--accent), var(--accent2)); color:#fff; }
+.chart-wrap { margin-top:10px; }
+#chart { width:100%; height:170px; display:block; }
+#chart circle.pt { cursor:pointer; }
+.xlabels { display:flex; justify-content:space-between; font-size:10.5px; color: var(--muted); margin-top:4px; direction: rtl; }
+.xlabels span { flex:1; text-align:center; white-space:nowrap; }
+.chart-info { margin-top:10px; font-size:12.5px; color: var(--cyan); font-weight:700; min-height:20px; }
+.shortcuts { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-bottom:16px; }
+.sc { display:flex; flex-direction:column; align-items:center; text-align:center; padding:14px 6px; font-size:12.5px; color: var(--text); font-weight:700; background: linear-gradient(150deg, rgba(24,52,108,.72), rgba(9,22,52,.66)); border:1px solid var(--line); box-shadow: 0 10px 24px rgba(0,0,0,.3); }
+.sc:hover { border-color: rgba(120,180,255,.45); }
+.sc.wide { flex-direction: row; justify-content: flex-start; width:100%; gap:12px; font-size:14px; padding:14px 16px; text-align:right; }
+.sc.wide .ic { margin:0; }
+.sec-h { display:flex; justify-content:space-between; align-items:center; margin: 8px 2px 10px; }
+button.link { background:none; color: var(--accent2); padding: 4px 2px; font-weight:700; box-shadow:none; }
+.ocard { display:flex; gap:12px; align-items:center; padding:12px 14px; margin-bottom:10px; cursor:pointer; transition: transform .15s; }
+.ocard:hover { transform: translateY(-2px); }
+.av { width:42px; height:42px; border-radius:50%; flex:0 0 42px; display:grid; place-items:center; font-weight:900; color:#fff; font-size:16px;
+  background: linear-gradient(145deg, #27c8ff, #0866f5); box-shadow: 0 6px 16px rgba(8,102,245,.4); }
+.ocard .mid { flex:1; min-width:0; }
+.ocard .top2 { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.ocard .meta { color: var(--muted); font-size:12.5px; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.badge { font-size:11.5px; padding:3px 10px; border-radius:999px; font-weight:800; background: rgba(141,155,184,.15); color: var(--muted); white-space:nowrap; border:1px solid rgba(141,155,184,.2); }
+.badge.pending { background: rgba(245,185,66,.14); color: var(--warn); border-color: rgba(245,185,66,.3); }
+.badge.confirmed, .badge.shipped { background: rgba(22,139,255,.14); color: var(--accent2); border-color: rgba(22,139,255,.3); }
+.badge.completed { background: rgba(18,201,154,.14); color: var(--ok); border-color: rgba(18,201,154,.3); }
+.badge.cancelled, .badge.rejected { background: rgba(255,83,107,.14); color: var(--err); border-color: rgba(255,83,107,.3); }
+
+/* نوار ناوبری شناور */
+.bnav { position: fixed; bottom: 12px; left: 12px; right: 12px; z-index:10; display:flex; justify-content:space-around; align-items:center; padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(9,20,48,.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border:1px solid var(--line); border-radius: 26px; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+.nav-btn { background:none; color: #6c7ca0; box-shadow:none; padding: 4px 2px; border-radius: 14px; font-size: 11px; font-weight:700; display:flex; flex-direction:column; align-items:center; gap:2px; flex:1; transition: color .2s; }
+.nav-btn span { font-size: 19px; transition: transform .2s; }
+.nav-btn.on { color: var(--cyan); }
+.nav-btn.on span { transform: translateY(-2px); filter: drop-shadow(0 0 6px rgba(39,200,255,.7)); }
+.nav-btn:active { transform:none; }
+.nav-btn.plus { flex:0 0 auto; width:58px; height:58px; margin: -26px 4px 0; border-radius:50%; padding:0; font-size:30px; font-weight:400; color:#fff; line-height:1;
+  background: linear-gradient(145deg, #27c8ff, #0866f5); box-shadow: 0 0 0 5px rgba(9,20,48,.9), 0 0 24px rgba(39,200,255,.55); }
+.nav-btn.plus span { font-size:30px; }
+.nav-btn .nd { position:absolute; }
+.nb-wrap { position:relative; flex:1; display:flex; justify-content:center; }
+/* حالت شیشه‌ای برای سایر بخش‌ها */
+.sheet { position:fixed; inset:0; z-index:20; background: rgba(3,8,20,.6); backdrop-filter: blur(6px); display:flex; align-items:flex-end; justify-content:center; padding:16px; }
+.sheet-card { width:100%; max-width:520px; padding:18px; display:grid; gap:10px; }
+.login-card { margin-top: 40px; padding:18px; }
+@media (min-width: 900px) {
+  body { padding-bottom: 0; padding-right: 104px; }
+  .bnav { top:0; bottom:0; left:auto; right:0; width:104px; flex-direction:column; justify-content:center; border-radius:0; border:0; border-left:1px solid var(--line); padding: 20px 8px; gap:14px; }
+  .nav-btn { flex:0 0 auto; font-size:12px; }
+  .nav-btn.plus { margin: 6px 0; }
+  main { max-width: 980px; padding: 24px; }
+  .stats2 { grid-template-columns: repeat(4, 1fr); }
+  .stat-sales { grid-column: span 2; }
+  .shortcuts { grid-template-columns: repeat(6, 1fr); }
+  .grid2 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } .shortcuts { grid-template-columns: repeat(3, 1fr); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@keyframes rise { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform:none; } }
+.stat, .stat-sales, .ocard, .sc, .chart-card { animation: rise .45s both ease-out; }
 </style>
 </head>
 <body>
 <main>
-  <h1>پنل مدیریت VEXON</h1>
+  <header class="top">
+    <div class="top-actions"><button type="button" class="icon-btn" data-go="shortcuts" aria-label="میانبرها"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    <div class="ttl">پنل مدیریت</div>
+    <div class="top-actions hidden" id="top-actions"><button type="button" class="icon-btn" id="bell-top" aria-label="سفارش‌های در انتظار"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="dot" id="top-dot"></span></button></div>
+  </header>
 
-  <section id="login">
+  <section id="login" class="login-card">
     <h2>ورود</h2>
     <p class="hint">رمز پنل را وارد کنید. رمز ذخیره نمی‌شود و با بستن صفحه پاک می‌شود.</p>
     <div class="row">
@@ -59,13 +166,40 @@ summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
   </section>
 
   <div id="editor" class="hidden">
-    <div class="tabs">
-      <button type="button" class="tab on" data-tab="content">محتوای سایت</button>
-      <button type="button" class="tab" data-tab="products">محصولات</button>
-      <button type="button" class="tab" data-tab="orders">سفارش‌ها</button>
+
+    <div id="tab-home">
+      <section class="glass stat-sales">
+        <div class="lbl">فروش کل (تأییدشده)</div>
+        <div class="big" id="st-sales">—</div>
+        <div class="chg" id="st-chg"></div>
+        <svg class="spark" id="spark" viewBox="0 0 320 56" preserveAspectRatio="none"></svg>
+      </section>
+      <div class="stats2">
+        <div class="glass stat"><div class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><div class="n" id="st-total">0</div><div class="t">کل سفارش‌ها</div><div class="sub"><b id="st-new">0</b> در انتظار پرداخت</div></div>
+        <div class="glass stat"><div class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="3"/><path d="M22 20a5 5 0 0 0-5-4"/></svg></div><div class="n" id="st-cust">0</div><div class="t">مشتریان با سفارش</div><div class="sub"><b id="st-cust-new">0</b> جدید در ۷ روز اخیر</div></div>
+        <div class="glass stat" style="grid-column: 1 / -1"><div class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><div class="n" id="st-prod">0</div><div class="t">محصولات</div><div class="sub" id="st-prod-sub">—</div></div>
+      </div>
+      <section class="glass chart-card" id="chart-card">
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">نمودار فروش</h2>
+          <div class="seg" id="range"><button type="button" data-range="day" class="on">روز</button><button type="button" data-range="week">هفته</button><button type="button" data-range="month">ماه</button></div></div>
+        <div class="chart-wrap"><svg id="chart" viewBox="0 0 320 170" preserveAspectRatio="none"></svg></div>
+        <div class="xlabels" id="xlabels"></div>
+        <div class="chart-info" id="chart-info">برای جزئیات روی نقطه‌ها بزنید</div>
+      </section>
+      <div class="sec-h" id="shortcuts"><h2>میانبرها</h2></div>
+      <div class="shortcuts">
+        <button type="button" class="sc" data-go="products"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>محصولات</button>
+        <button type="button" class="sc" data-go="orders"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>سفارش‌ها</button>
+        <button type="button" class="sc" data-go="customers"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="3"/><path d="M22 20a5 5 0 0 0-5-4"/></svg></span>مشتریان</button>
+        <button type="button" class="sc" data-go="reports"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>گزارش‌ها</button>
+        <button type="button" class="sc" data-go="payments"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span>پرداخت‌ها</button>
+        <button type="button" class="sc" data-go="content"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>تنظیمات</button>
+      </div>
+      <div class="sec-h"><h2>آخرین سفارش‌ها</h2><button type="button" class="link" id="home-all">مشاهده همه</button></div>
+      <div id="home-recent"></div>
     </div>
 
-    <div id="tab-content">
+    <div id="tab-content" class="hidden">
       <section>
         <h2>صفحات محتوایی</h2>
         <p class="hint">هر خط در «متن» یک پاراگراف است. در «لینک‌ها» هر خط را به شکل «برچسب | آدرس» بنویسید.</p>
@@ -161,6 +295,24 @@ summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
     </div>
   </div>
 </main>
+
+<nav class="bnav hidden" id="nav">
+  <button type="button" class="nav-btn on" data-tab="home"><span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>خانه</button>
+  <button type="button" class="nav-btn" data-tab="orders"><span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>سفارش‌ها</button>
+  <button type="button" class="nav-btn plus" id="plus-btn" aria-label="عملیات سریع"><svg class="i" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button type="button" class="nav-btn" id="bell-nav"><span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>اعلان‌ها</button>
+  <button type="button" class="nav-btn" data-tab="content"><span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>تنظیمات</button>
+</nav>
+
+<div class="sheet hidden" id="sheet">
+  <div class="sheet-card glass">
+    <h2>عملیات سریع</h2>
+    <button type="button" class="sc wide" data-go="new-product"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>افزودن محصول جدید</button>
+    <button type="button" class="sc wide" data-go="pending"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>سفارش‌های در انتظار</button>
+    <button type="button" class="sc wide" data-go="refresh"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span>بارگذاری دوباره همه‌ی اطلاعات</button>
+    <button type="button" class="tab" id="sheet-close">بستن</button>
+  </div>
+</div>
 
 <script>
 const EXEC_URL = "https://script.google.com/macros/s/AKfycbyeJZgowCaNhK2E1eUQsBhuHmOZOVGQaILDI8F_aXkUL9Ju7hJagzMm_ITy6nqNAfpMpA/exec";
@@ -308,6 +460,8 @@ async function loadProducts() {
     CATEGORIES = r.categories || [];
     $('#new-category').innerHTML = catOptions(CATEGORIES[0]);
     $('#product-list').innerHTML = (r.products || []).map(productBox).join('') || '<p class="hint">محصولی پیدا نشد.</p>';
+    PRODUCTS = r.products || [];
+    renderHome();
     setMsg(msg, `${(r.products || []).length} محصول`, true);
   } catch (e) {
     setMsg(msg, 'اتصال برقرار نشد.', false);
@@ -376,7 +530,10 @@ async function login() {
     fillContent(r.content || DEFAULTS);
     $('#login').classList.add('hidden');
     $('#editor').classList.remove('hidden');
+    $('#nav').classList.remove('hidden');
+    $('#top-actions').classList.remove('hidden');
     loadProducts();
+    loadOrders();
   } catch (e) {
     setMsg(msg, 'اتصال به ربات برقرار نشد. آدرس EXEC_URL و دسترسی Web App را بررسی کنید.', false);
   } finally {
@@ -384,10 +541,14 @@ async function login() {
   }
 }
 
-document.querySelectorAll('.tab[data-tab]').forEach(btn => btn.addEventListener('click', () => {
-  document.querySelectorAll('.tab[data-tab]').forEach(b => b.classList.toggle('on', b === btn));
-  ['content', 'products', 'orders'].forEach(t => $('#tab-' + t).classList.toggle('hidden', btn.dataset.tab !== t));
-  if (btn.dataset.tab === 'orders') loadOrders();
+function showTab(name) {
+  ['home', 'content', 'products', 'orders'].forEach(t => $('#tab-' + t).classList.toggle('hidden', t !== name));
+  document.querySelectorAll('.nav-btn[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.nav-btn[data-tab]').forEach(btn => btn.addEventListener('click', () => {
+  showTab(btn.dataset.tab);
+  if (btn.dataset.tab === 'orders' || btn.dataset.tab === 'home') loadOrders();
 }));
 $('#login-btn').addEventListener('click', login);
 $('#pass').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
@@ -402,6 +563,10 @@ document.addEventListener('click', e => {
 /* ---------- سفارش‌ها ---------- */
 const ORDER_STATUS = { pending: 'در انتظار پرداخت', confirmed: 'تأیید شده', shipped: 'ارسال شده', completed: 'تکمیل شده', cancelled: 'لغو شده', rejected: 'رد شده' };
 let ORDERS = [];
+let PRODUCTS = [];
+const LINK_SVG = '<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
+let CHART_RANGE = 'day';
+const PAID_STATUSES = ['confirmed', 'shipped', 'completed'];
 let CURRENT = null;
 
 const fmtDate = iso => { if (!iso) return ''; try { return new Date(iso).toLocaleString('fa-IR', { timeZone: 'Asia/Tehran' }); } catch (e) { return iso; } };
@@ -419,6 +584,7 @@ async function loadOrders() {
     if (!sel.dataset.ready) { sel.insertAdjacentHTML('beforeend', opts); sel.dataset.ready = '1'; }
     $('#d-status').innerHTML = opts;
     renderOrders();
+    renderHome();
     setMsg(msg, ORDERS.length + ' سفارش', true);
   } catch (e) {
     setMsg(msg, 'اتصال برقرار نشد.', false);
@@ -431,11 +597,7 @@ function renderOrders() {
   const list = ORDERS.filter(o =>
     (!st || o.status === st) &&
     (!q || [o.orderId, o.username, o.customerName, o.productName, o.userId].join(' ').toLowerCase().includes(q)));
-  $('#ord-list').innerHTML = list.length ? list.map(o => `
-    <div class="prod" data-oid="${esc(o.orderId)}" style="cursor:pointer">
-      <div><b>${esc(o.orderId)}</b> · ${esc(ORDER_STATUS[o.status] || o.status)}${o.hasLink ? ' · 🔗 لینک دارد' : ''}</div>
-      <div class="hint">${esc(o.productName)} · ${esc(fmtMoney(o.total))} · ${o.username ? '@' + esc(o.username) : esc(o.userId)} · ${esc(fmtDate(o.createdAt))}</div>
-    </div>`).join('') : '<p class="hint">سفارشی پیدا نشد.</p>';
+  $('#ord-list').innerHTML = list.length ? list.map(orderCard).join('') : '<p class="hint">سفارشی پیدا نشد.</p>';
 }
 
 function openOrder(oid) {
@@ -503,15 +665,173 @@ async function sendOrderLink() {
   }
 }
 
+function orderCard(o) {
+  const who = o.customerName || o.username || '?';
+  return `
+    <div class="ocard glass" data-oid="${esc(o.orderId)}">
+      <div class="av">${esc(who.trim().charAt(0) || '?')}</div>
+      <div class="mid">
+        <div class="top2"><b>${esc(o.orderId)}</b><span class="badge ${esc(o.status)}">${esc(ORDER_STATUS[o.status] || o.status)}</span></div>
+        <div class="meta">${esc(who)} · ${esc(o.productName)}${o.hasLink ? ' · <span class="lk">'+LINK_SVG+'</span>' : ''}</div>
+        <div class="meta">${esc(fmtMoney(o.total))} · ${esc(fmtDate(o.createdAt))}</div>
+      </div>
+    </div>`;
+}
+
+function renderHome() {
+  const now = Date.now(), D = 864e5;
+  const T = o => new Date(o.createdAt).getTime();
+  const paid = ORDERS.filter(o => PAID_STATUSES.includes(o.status) && !isNaN(T(o)));
+  const sum = paid.reduce((t, o) => t + Number(o.total || 0), 0);
+  $('#st-sales').textContent = Number(sum).toLocaleString('fa-IR') + ' تومان';
+  const cur = paid.filter(o => now - T(o) < 30 * D).reduce((t, o) => t + Number(o.total || 0), 0);
+  const prev = paid.filter(o => now - T(o) >= 30 * D && now - T(o) < 60 * D).reduce((t, o) => t + Number(o.total || 0), 0);
+  const chg = $('#st-chg');
+  if (prev > 0) {
+    const pct = Math.round((cur - prev) / prev * 100);
+    chg.className = 'chg ' + (pct >= 0 ? 'up' : 'down');
+    chg.textContent = (pct >= 0 ? '▲ ' : '▼ ') + Math.abs(pct).toLocaleString('fa-IR') + '٪ نسبت به ۳۰ روز قبل';
+  } else {
+    chg.className = 'chg';
+    chg.textContent = cur ? 'مقایسه‌ی ۳۰ روز قبل ممکن نیست (داده‌ای نیست)' : 'هنوز فروشی در ۳۰ روز اخیر نیست';
+  }
+  const pending = ORDERS.filter(o => o.status === 'pending').length;
+  $('#st-total').textContent = ORDERS.length.toLocaleString('fa-IR');
+  $('#st-new').textContent = pending.toLocaleString('fa-IR');
+  const first = {};
+  ORDERS.forEach(o => { const t = T(o); if (!isNaN(t) && (!first[o.userId] || t < first[o.userId])) first[o.userId] = t; });
+  $('#st-cust').textContent = Object.keys(first).length.toLocaleString('fa-IR');
+  $('#st-cust-new').textContent = Object.values(first).filter(t => now - t < 7 * D).length.toLocaleString('fa-IR');
+  const active = PRODUCTS.filter(p => p.active).length;
+  const phys = PRODUCTS.filter(p => p.deliveryType === 'physical');
+  $('#st-prod').textContent = PRODUCTS.length.toLocaleString('fa-IR');
+  $('#st-prod-sub').textContent = active.toLocaleString('fa-IR') + ' فعال' +
+    (phys.length ? ' · موجودی فیزیکی: ' + phys.reduce((t, p) => t + (Number(p.stock) || 0), 0).toLocaleString('fa-IR') : '');
+  $('#home-recent').innerHTML = ORDERS.slice(0, 5).map(orderCard).join('') || '<p class="hint">هنوز سفارشی ثبت نشده.</p>';
+  $('#top-dot').classList.toggle('show', pending > 0);
+  $('#nav-dot') && $('#nav-dot').classList.toggle('show', pending > 0);
+  renderChart();
+}
+
+function dayKey(d) { return d.toLocaleDateString('en-CA', { timeZone: 'Asia/Tehran' }); }
+
+function chartBuckets(range) {
+  const now = Date.now(), D = 864e5;
+  const T = o => new Date(o.createdAt).getTime();
+  const paid = ORDERS.filter(o => PAID_STATUSES.includes(o.status) && !isNaN(T(o)));
+  const sumOf = arr => arr.reduce((t, o) => t + Number(o.total || 0), 0);
+  const labels = [], values = [];
+  if (range === 'day') {
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date(now - i * D), k = dayKey(d);
+      labels.push(d.toLocaleDateString('fa-IR', { month: 'short', day: 'numeric', timeZone: 'Asia/Tehran' }));
+      values.push(sumOf(paid.filter(o => dayKey(new Date(T(o))) === k)));
+    }
+  } else if (range === 'week') {
+    for (let i = 7; i >= 0; i--) {
+      labels.push(new Date(now - i * 7 * D).toLocaleDateString('fa-IR', { month: 'short', day: 'numeric', timeZone: 'Asia/Tehran' }));
+      values.push(sumOf(paid.filter(o => Math.floor((now - T(o)) / (7 * D)) === i)));
+    }
+  } else {
+    const parts = dayKey(new Date(now)).split('-').map(Number);
+    for (let i = 5; i >= 0; i--) {
+      const d = new Date(Date.UTC(parts[0], parts[1] - 1 - i, 1));
+      const k = d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0');
+      labels.push(d.toLocaleDateString('fa-IR', { month: 'long', timeZone: 'UTC' }));
+      values.push(sumOf(paid.filter(o => dayKey(new Date(T(o))).slice(0, 7) === k)));
+    }
+  }
+  return { labels, values };
+}
+
+function renderChart() {
+  const { labels, values } = chartBuckets(CHART_RANGE);
+  const W = 320, H = 170, P = 14;
+  const max = Math.max.apply(null, values.concat([1]));
+  const n = values.length;
+  const pts = values.map((v, i) => ({ x: P + i * (W - 2 * P) / (n - 1), y: H - P - 8 - (v / max) * (H - 2 * P - 8) }));
+  let d = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 1; i < n; i++) {
+    const mx = (pts[i - 1].x + pts[i].x) / 2;
+    d += ` C ${mx} ${pts[i - 1].y} ${mx} ${pts[i].y} ${pts[i].x} ${pts[i].y}`;
+  }
+  const area = d + ` L ${pts[n - 1].x} ${H} L ${pts[0].x} ${H} Z`;
+  const dots = pts.map((p, i) => `<circle class="pt" data-i="${i}" cx="${p.x}" cy="${p.y}" r="${i === n - 1 ? 6 : 4}" fill="#27c8ff" stroke="#070d20" stroke-width="2" style="filter:drop-shadow(0 0 6px #27c8ff)"><title>${esc(labels[i])}</title></circle>`).join('');
+  $('#chart').innerHTML = `
+    <defs>
+      <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#168bff" stop-opacity=".45"/><stop offset="1" stop-color="#168bff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="gLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0866f5"/><stop offset="1" stop-color="#27c8ff"/></linearGradient>
+    </defs>
+    ${[0.25, 0.5, 0.75].map(f => `<line x1="${P}" x2="${W - P}" y1="${H - P - 8 - f * (H - 2 * P - 8)}" y2="${H - P - 8 - f * (H - 2 * P - 8)}" stroke="rgba(96,150,255,.12)"/>`).join('')}
+    <path d="${area}" fill="url(#gArea)"/>
+    <path d="${d}" fill="none" stroke="url(#gLine)" stroke-width="3" stroke-linecap="round" style="filter:drop-shadow(0 0 6px rgba(39,200,255,.6))"/>
+    ${dots}`;
+  const step = n > 8 ? 2 : 1;
+  $('#xlabels').innerHTML = labels.map((l, i) => `<span>${i % step === 0 ? esc(l) : ''}</span>`).join('');
+  $('#chart-info').textContent = 'برای جزئیات روی نقطه‌ها بزنید';
+  // نمودار کوچک کارت اول
+  const day = chartBuckets('day').values;
+  const dmax = Math.max.apply(null, day.concat([1]));
+  const sp = day.map((v, i) => `${(i * 320 / (day.length - 1)).toFixed(1)},${(52 - (v / dmax) * 44).toFixed(1)}`).join(' ');
+  $('#spark').innerHTML = `<defs><linearGradient id="gSpark" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><polygon points="0,56 ${sp} 320,56" fill="url(#gSpark)"/><polyline points="${sp}" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>`;
+  window.__chart = { labels, values };
+}
+
 $('#ord-reload').addEventListener('click', loadOrders);
 $('#ord-status').addEventListener('change', renderOrders);
 $('#ord-search').addEventListener('input', renderOrders);
-$('#ord-list').addEventListener('click', e => {
+document.addEventListener('click', e => {
   const box = e.target.closest('[data-oid]');
-  if (box) openOrder(box.dataset.oid);
+  if (!box) return;
+  if (box.closest('#home-recent')) document.querySelector('.nav-btn[data-tab="orders"]').click();
+  openOrder(box.dataset.oid);
 });
+$('#home-all').addEventListener('click', () => document.querySelector('.nav-btn[data-tab="orders"]').click());
 $('#d-status-save').addEventListener('click', saveOrderStatus);
 $('#d-send').addEventListener('click', sendOrderLink);
+
+/* ---------- داشبورد: نمودار، میانبرها، دکمه‌ها ---------- */
+function openSheet() { $('#sheet').classList.remove('hidden'); }
+function closeSheet() { $('#sheet').classList.add('hidden'); }
+
+async function goPending() {
+  showTab('orders');
+  if (!ORDERS.length) await loadOrders();
+  const sel = $('#ord-status');
+  if ([...sel.options].some(o => o.value === 'pending')) sel.value = 'pending';
+  renderOrders();
+}
+
+function handleGo(k) {
+  if (k === 'products') return showTab('products');
+  if (k === 'orders' || k === 'customers') { showTab('orders'); return loadOrders(); }
+  if (k === 'reports') { showTab('home'); return $('#chart-card').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  if (k === 'payments' || k === 'pending') { closeSheet(); return goPending(); }
+  if (k === 'content') return showTab('content');
+  if (k === 'shortcuts') return $('#shortcuts').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (k === 'new-product') { closeSheet(); showTab('products'); $('#new-name').focus(); return $('#new-name').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  if (k === 'refresh') { closeSheet(); loadOrders(); return loadProducts(); }
+}
+
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go) return handleGo(go.dataset.go);
+  if (e.target.closest('#plus-btn')) return openSheet();
+  if (e.target.closest('#bell-nav') || e.target.closest('#bell-top')) return goPending();
+  if (e.target.id === 'sheet' || e.target.closest('#sheet-close')) return closeSheet();
+  const r = e.target.closest('[data-range]');
+  if (r) {
+    CHART_RANGE = r.dataset.range;
+    document.querySelectorAll('[data-range]').forEach(b => b.classList.toggle('on', b === r));
+    renderChart();
+    return;
+  }
+  if (e.target.classList && e.target.classList.contains('pt')) {
+    const i = Number(e.target.dataset.i);
+    const c = window.__chart;
+    if (c) $('#chart-info').textContent = c.labels[i] + ': ' + fmtMoney(c.values[i]);
+  }
+});
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(function () {});
 }
