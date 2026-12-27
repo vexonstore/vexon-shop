@@ -17,7 +17,7 @@
   // تم را قبل از نمایش صفحه تعیین می‌کنیم تا چشمک نزند
   (function () {
     var t = null;
-    try { t = localStorage.getItem('vexon-theme'); } catch (e) {}
+    try { t = localStorage.getItem('vexon-theme-choice'); } catch (e) {}
     if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     document.documentElement.dataset.theme = t;
   })();
@@ -385,76 +385,11 @@ footer.bottom a { color: var(--accent); font-weight: 700; text-decoration: none;
   to   { transform: translateX(168.75%); }
 }
 @media (prefers-reduced-motion: reduce) { .dock-bg::before { animation: none; } }
-/* صفحات حساب کاربری (ثبت‌نام، تأیید، ورود، حساب) */
-.authbox {
-  max-width: 420px; margin: 8px auto 24px; padding: 22px 20px;
-  border-radius: 24px; background: var(--surface); border: 1px solid var(--glass-line);
-  box-shadow: var(--shadow); backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%);
-}
-.authbox h1 { font-size: 22px; margin: 0 0 6px; color: var(--fg); }
-.authsub { margin: 0 0 16px; color: var(--muted); font-size: 14px; line-height: 1.8; }
-.authbox label { display: block; margin-bottom: 12px; color: var(--muted); font-size: 14px; }
-.authbox input[type="text"], .authbox input[type="email"], .authbox input[type="password"], .authbox input:not([type]) {
-  display: block; width: 100%; margin-top: 6px; padding: 12px 14px; border-radius: 14px;
-  border: 1px solid var(--line); background: var(--solid); color: var(--fg); font: inherit; font-size: 15px;
-  outline: none;
-}
-.authbox input:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px var(--sq); }
-.authbox .checkrow { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; margin: 4px 0 14px; }
-.authbtn {
-  width: 100%; height: 48px; border: 0; border-radius: 16px; cursor: pointer;
-  background: var(--btn-glass); color: var(--btn-text); font: inherit; font-weight: 700; font-size: 15px;
-  border: 1px solid var(--btn-line);
-}
-.authbtn[disabled] { opacity: .6; cursor: default; }
-.authbtn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); margin-top: 10px; }
-.authmsg { min-height: 22px; margin: 6px 0 10px; font-size: 14px; line-height: 1.7; }
-.authmsg.err { color: #d64545; }
-.authmsg.ok { color: #1f9d6b; }
-.authlink { margin: 14px 0 0; text-align: center; color: var(--muted); font-size: 14px; }
-.authlink a { color: var(--accent); font-weight: 700; text-decoration: none; }
-.authinfo { margin: 0; padding: 0; list-style: none; }
-.authinfo li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-.authinfo li span:first-child { color: var(--muted); }
-.authinfo li span:last-child { color: var(--fg); font-weight: 700; direction: ltr; text-align: right; }
+/* حساب تلگرامی */
 .acct-link svg { width: 1em; height: 1em; }
-a.authbtn { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-bottom: 14px; box-sizing: border-box; }
-/* ظاهر شیشه‌ای فرم‌های حساب (ورود، رمز، تأیید) */
-.authbox {
-  background: linear-gradient(160deg, color-mix(in srgb, var(--fg) 9%, transparent), color-mix(in srgb, var(--fg) 3%, transparent)), var(--surface);
-  box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.16);
-}
-.authbox h1, .authsub { text-align: center; }
-.auth-badge {
-  width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid var(--glass-line);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 10px 30px color-mix(in srgb, var(--accent) 25%, transparent);
-}
-.auth-badge svg { width: 26px; height: 26px; }
-.authbox input[name]:not(.otp-input):not([type="checkbox"]) {
-  background: color-mix(in srgb, var(--fg) 6%, transparent);
-  border-color: color-mix(in srgb, var(--fg) 16%, transparent);
-  transition: border-color .2s, box-shadow .2s;
-}
-.authbox input[name]:not(.otp-input):not([type="checkbox"]):focus {
-  border-color: var(--accent-2);
-  box-shadow: 0 0 0 3px var(--sq), 0 0 22px color-mix(in srgb, var(--accent-2) 30%, transparent);
-}
-.otp-wrap { position: relative; display: block; margin-bottom: 12px; cursor: text; }
-.otp-title { display: block; color: var(--muted); font-size: 14px; margin-bottom: 10px; text-align: center; }
-.otp { display: flex; gap: 8px; justify-content: center; direction: ltr; }
-.otp i {
-  width: 44px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
-  font-style: normal; font-size: 22px; font-weight: 700; color: var(--fg);
-  background: color-mix(in srgb, var(--fg) 7%, transparent); border: 1px solid var(--glass-line);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
-}
-.otp i.on { border-color: var(--accent-2); box-shadow: 0 0 0 3px var(--sq), 0 0 18px color-mix(in srgb, var(--accent-2) 45%, transparent); }
-.authbox .otp-input {
-  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0;
-  opacity: 0; border: 0; box-shadow: none; cursor: text; font-size: 16px;
-}
+.acct-link img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.pavatar { position: relative; overflow: hidden; }
+.pavatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* دکمه‌ی شیشه‌ای بازگشت به بالا (بعد از پایین رفتن ظاهر می‌شود) */
 .totop {
@@ -790,6 +725,9 @@ h2 svg { color: var(--accent); margin-inline-end: 4px; }
   color: #fff;
 }
 .dock .main { color: rgba(40, 46, 60, .72); }
+[data-theme="dark"] .dock a, [data-theme="dark"] .dock button { color: rgba(238, 244, 255, .82); }
+[data-theme="dark"] .dock a:hover, [data-theme="dark"] .dock button:hover { color: #fff; }
+.dock a.active, .dock a.active:hover, [data-theme="dark"] .dock a.active { color: #fff; }
 /* نمایش یک دسته: بخش‌های صفحه‌ی اصلی پنهان می‌شوند و فقط محصولات دسته نشان داده می‌شود */
 body.cat-mode .hero, body.cat-mode #slider, body.cat-mode #promo, body.cat-mode #profile, body.cat-mode #home-top { display: none !important; }
 nav.tabs { margin-top: 6px; }
@@ -840,303 +778,49 @@ nav.tabs { margin-top: 6px; }
       "label": "🛡 خرید فیلترشکن",
       "note": "اشتراک نامحدود؛ انتخاب مدت و تعداد کاربر",
       "cta": "🛒 خرید در ربات",
-      "items": [
-        {
-          "title": "🗓 یک‌ماهه",
-          "sub": "۲ کاربر · نامحدود",
-          "price": 210
-        },
-        {
-          "title": "🗓 یک‌ماهه",
-          "sub": "۳ کاربر · نامحدود",
-          "price": 228,
-          "old": 260,
-          "badge": "تخفیف"
-        },
-        {
-          "title": "🗓 دوماهه",
-          "sub": "۱ کاربر · نامحدود",
-          "price": 295
-        },
-        {
-          "title": "🗓 دوماهه",
-          "sub": "۲ کاربر · نامحدود",
-          "price": 310,
-          "old": 350,
-          "badge": "پرفروش",
-          "tags": [
-            "bestseller"
-          ]
-        },
-        {
-          "title": "🗓 دوماهه",
-          "sub": "۳ کاربر · نامحدود",
-          "price": 329
-        },
-        {
-          "title": "🗓 یک‌ماهه",
-          "sub": "۱ کاربر · نامحدود (پرفروش)",
-          "price": 119,
-          "link": "https://t.me/VEXONXBot?start=P883BF0AC",
-          "tags": [
-            "bestseller"
-          ]
-        }
-      ]
+      "items": []
     },
     {
       "id": "gift",
       "label": "🎁 فروش گیفت",
       "note": "گیفت به کانال یا گروه مورد نظر شما ارسال می‌شود",
       "cta": "🎁 خرید در ربات",
-      "items": [
-        {
-          "title": "گیفت عروسک خرس 🧸",
-          "price": 99,
-          "link": "https://t.me/VEXONXBot?start=P4FD42116"
-        },
-        {
-          "title": "گیفت قلب بنفش 💝",
-          "price": 99,
-          "link": "https://t.me/VEXONXBot?start=P4E6A0AEF"
-        },
-        {
-          "title": "گیفت کادو / هدیه 🎁",
-          "price": 135,
-          "link": "https://t.me/VEXONXBot?start=P2765EB9D"
-        },
-        {
-          "title": "گیفت گل 🌹",
-          "price": 135,
-          "link": "https://t.me/VEXONXBot?start=P8078993E"
-        },
-        {
-          "title": "گیفت کیک تولد 🎂",
-          "price": 255,
-          "old": 290,
-          "badge": "تخفیف",
-          "link": "https://t.me/VEXONXBot?start=PD89E1EDE"
-        },
-        {
-          "title": "گیفت دسته گل 💐",
-          "price": 255,
-          "link": "https://t.me/VEXONXBot?start=P6591B898"
-        },
-        {
-          "title": "گیفت موشک 🚀",
-          "price": 255,
-          "link": "https://t.me/VEXONXBot?start=P8A4B144C"
-        },
-        {
-          "title": "گیفت شامپاین 🍾",
-          "price": 255,
-          "link": "https://t.me/VEXONXBot?start=P96B4EC37"
-        },
-        {
-          "title": "گیفت انگشتر 💍",
-          "price": 485,
-          "badge": "ویژه",
-          "tags": [
-            "featured"
-          ],
-          "link": "https://t.me/VEXONXBot?start=P4E9FCA49"
-        },
-        {
-          "title": "گیفت الماس 💎",
-          "price": 485,
-          "tags": [
-            "featured"
-          ],
-          "link": "https://t.me/VEXONXBot?start=P15F2FA32"
-        },
-        {
-          "title": "گیفت جام / کاپ 🏆",
-          "price": 485,
-          "link": "https://t.me/VEXONXBot?start=P9883899E"
-        }
-      ]
+      "items": []
     },
     {
       "id": "stars",
       "label": "⭐ تلگرام استارز",
       "note": "خرید استارز تلگرام؛ تعداد را از داخل ربات انتخاب کنید",
       "cta": "⭐ خرید در ربات",
-      "items": [
-        {
-          "title": "۵۰ استارز",
-          "price": 250000,
-          "link": "https://t.me/VEXONXBot?start=P8BE66AA8",
-          "unit": "تومان"
-        },
-        {
-          "title": "۱۰۰ استارز",
-          "price": 500000,
-          "link": "https://t.me/VEXONXBot?start=PA2E1E6A9",
-          "unit": "تومان"
-        },
-        {
-          "title": "۲۵۰ استارز",
-          "price": 1250000,
-          "tags": [
-            "new"
-          ],
-          "unit": "تومان"
-        },
-        {
-          "title": "۵۰۰ استارز",
-          "price": 2500000,
-          "link": "https://t.me/VEXONXBot?start=P5796CB39",
-          "unit": "تومان"
-        },
-        {
-          "title": "۱۰۰۰ استارز",
-          "price": 5000000,
-          "unit": "تومان"
-        },
-        {
-          "title": "۱۵۰ استارز",
-          "price": 750000,
-          "link": "https://t.me/VEXONXBot?start=P8238B40E",
-          "unit": "تومان"
-        },
-        {
-          "title": "۲۰۰ استارز",
-          "price": 1000000,
-          "link": "https://t.me/VEXONXBot?start=P6B1A8181",
-          "unit": "تومان"
-        }
-      ]
+      "items": []
     },
     {
       "id": "ai",
       "label": "🤖 اکانت هوش مصنوعی",
       "note": "اشتراک اکانت‌های هوش مصنوعی؛ انتخاب مدت از داخل ربات",
       "cta": "🤖 خرید در ربات",
-      "items": [
-        {
-          "title": "اشتراک یک‌ماهه",
-          "sub": "اکانت اشتراکی",
-          "price": null
-        },
-        {
-          "title": "اشتراک سه‌ماهه",
-          "sub": "اکانت اشتراکی",
-          "price": null,
-          "tags": [
-            "new"
-          ]
-        },
-        {
-          "title": "اکانت Claude AI کلاد (یکماهه)",
-          "price": 5850000,
-          "link": "https://t.me/VEXONXBot?start=PB702BCEE",
-          "unit": "تومان"
-        },
-        {
-          "title": "اکانت ChatGPT (یکماهه)",
-          "price": 3800000,
-          "link": "https://t.me/VEXONXBot?start=P102B713D",
-          "unit": "تومان"
-        },
-        {
-          "title": "اکانت جمینای gemini (یکماهه)",
-          "price": 2100000,
-          "link": "https://t.me/VEXONXBot?start=P37735FAA",
-          "unit": "تومان"
-        }
-      ]
+      "items": []
     },
     {
       "id": "spotify",
       "label": "🎧 اکانت Spotify Premium",
       "note": "اکانت اشتراکی Spotify Premium؛ انتخاب مدت از داخل ربات",
       "cta": "🎧 خرید در ربات",
-      "items": [
-        {
-          "title": "اشتراک یک‌ماهه",
-          "sub": "اکانت اشتراکی",
-          "price": null
-        },
-        {
-          "title": "اشتراک سه‌ماهه",
-          "sub": "اکانت اشتراکی",
-          "price": null,
-          "tags": [
-            "new"
-          ]
-        },
-        {
-          "title": "اکانت اسپاتیفای Spotify",
-          "price": 998000,
-          "link": "https://t.me/VEXONXBot?start=P28B6BE2A",
-          "unit": "تومان"
-        }
-      ]
+      "items": []
     },
     {
       "id": "soundcloud",
       "label": "☁️ اکانت SoundCloud",
       "note": "اکانت اشتراکی SoundCloud؛ انتخاب مدت از داخل ربات",
       "cta": "☁️ خرید در ربات",
-      "items": [
-        {
-          "title": "اشتراک یک‌ماهه",
-          "sub": "اکانت اشتراکی",
-          "price": null
-        },
-        {
-          "title": "اشتراک سه‌ماهه",
-          "sub": "اکانت اشتراکی",
-          "price": null
-        },
-        {
-          "title": "اکانت ساندکلود SoundCloud (یکماهه)",
-          "price": 500000,
-          "link": "https://t.me/VEXONXBot?start=PC4E23E80",
-          "unit": "تومان"
-        }
-      ]
+      "items": []
     },
     {
       "id": "premium",
       "label": "💠 Telegram Premium",
       "note": "اشتراک تلگرام پرمیوم؛ انتخاب مدت از داخل ربات",
       "cta": "💎 خرید در ربات",
-      "items": [
-        {
-          "title": "پرمیوم یک‌ماهه",
-          "price": null
-        },
-        {
-          "title": "پرمیوم سه‌ماهه",
-          "price": null,
-          "tags": [
-            "new"
-          ]
-        },
-        {
-          "title": "پرمیوم یک‌ساله",
-          "price": null
-        },
-        {
-          "title": "⭐️ 3 months",
-          "price": 3500000,
-          "link": "https://t.me/VEXONXBot?start=P7BBBD174",
-          "unit": "تومان"
-        },
-        {
-          "title": "⭐️ 6 months",
-          "price": 4700000,
-          "link": "https://t.me/VEXONXBot?start=PBA2AFD3D",
-          "unit": "تومان"
-        },
-        {
-          "title": "⭐️ 12 months",
-          "price": 8200000,
-          "link": "https://t.me/VEXONXBot?start=PA8EA0A50",
-          "unit": "تومان"
-        }
-      ]
+      "items": []
     }
   ],
   "dock": [
@@ -1371,7 +1055,7 @@ nav.tabs { margin-top: 6px; }
       <div class="brand" id="brand"></div>
     </div>
     <div class="actions">
-      <a class="iconbtn acct-link" id="acct" href="#login" aria-label="ورود به حساب"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="iconbtn acct-link" id="acct" href="#account" aria-label="حساب کاربری"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
       <button class="iconbtn" id="theme" type="button" aria-label="تغییر حالت روشن و تاریک"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
       <a class="cta" id="cta" href="#" target="_blank" rel="noopener">ورود به ربات</a>
     </div>
@@ -1422,324 +1106,15 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fa = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
-/* ===== حساب کاربری سایت ===== */
-const AUTH_KEY = 'vexon_session';
-const AUTH_PENDING = 'vexon_pending_email';
-const AUTH_FLASH = 'vexon_flash';
-const AUTH_LINK = 'vexon_bot_link';
-const AUTH_RESET = 'vexon_reset_id';
-const AUTH_MSG = {
-  invalid_name: 'نام و نام خانوادگی باید ۳ تا ۶۰ حرف باشد.',
-  invalid_email: 'ایمیل معتبر نیست.',
-  invalid_username: 'نام کاربری فقط حروف انگلیسی، عدد و _ است (۴ تا ۲۰ کاراکتر).',
-  invalid_password: 'رمز عبور باید حداقل ۸ کاراکتر باشد.',
-  password_mismatch: 'تکرار رمز عبور یکسان نیست.',
-  email_taken: 'این ایمیل قبلاً ثبت شده است.',
-  username_taken: 'این نام کاربری قبلاً گرفته شده است.',
-  too_fast: 'لطفاً کمی صبر کنید و دوباره تلاش کنید.',
-  mail_unavailable: 'ارسال ایمیل در حال حاضر ممکن نیست. کمی بعد دوباره تلاش کنید.',
-  invalid_code: 'کد وارد شده درست نیست.',
-  code_expired: 'کد منقضی شده است. کد جدید بگیرید.',
-  too_many_attempts: 'تلاش‌های زیاد. کمی بعد دوباره تلاش کنید.',
-  invalid_credentials: 'ایمیل/نام کاربری یا رمز عبور اشتباه است.',
-  not_verified: 'حساب شما هنوز تأیید نشده است.',
-  blocked: 'این حساب مسدود شده است.',
-  not_logged_in: 'نشست شما پایان یافته است. دوباره وارد شوید.',
-  network: 'اتصال به سرور برقرار نشد. اینترنت را بررسی کنید.',
-  server_error: 'خطای سرور. دوباره تلاش کنید.'
-};
-
-function authUrl_() { return CATALOG_URL.split('?')[0]; }
-
-function authToken_() {
-  try { return localStorage.getItem(AUTH_KEY) || sessionStorage.getItem(AUTH_KEY) || ''; } catch (e) { return ''; }
-}
-function authSaveToken_(token, remember) {
-  try {
-    if (remember) { localStorage.setItem(AUTH_KEY, token); sessionStorage.removeItem(AUTH_KEY); }
-    else { sessionStorage.setItem(AUTH_KEY, token); localStorage.removeItem(AUTH_KEY); }
-  } catch (e) {}
-}
-function authClearToken_() {
-  try { localStorage.removeItem(AUTH_KEY); sessionStorage.removeItem(AUTH_KEY); } catch (e) {}
-}
-function authStore_(key, value) { try { if (value === null) sessionStorage.removeItem(key); else sessionStorage.setItem(key, value); } catch (e) {} }
-function authRead_(key) { try { return sessionStorage.getItem(key) || ''; } catch (e) { return ''; } }
-
-async function authCall_(action, data) {
-  try {
-    const res = await fetch(authUrl_(), {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(Object.assign({ siteAction: action }, data || {}))
-    });
-    return await res.json();
-  } catch (e) {
-    return { ok: false, error: 'network' };
-  }
-}
-
-function authErr_(code) { return AUTH_MSG[code] || AUTH_MSG.server_error; }
-
-function authShowMsg_(text, kind) {
-  const el = document.getElementById('auth-msg');
-  if (!el) return;
-  el.textContent = text || '';
-  el.className = 'authmsg' + (kind ? ' ' + kind : '');
-}
-
-function authUpdateHeader_() {
-  const a = document.getElementById('acct');
-  if (!a) return;
-  const loggedIn = !!authToken_();
-  a.setAttribute('href', loggedIn ? '#account' : '#login');
-  a.setAttribute('aria-label', loggedIn ? 'حساب کاربری' : 'ورود به حساب');
-}
-
-function authPageHtml_(name) {
-  const flash = authRead_(AUTH_FLASH);
-  if (name === 'register') return `
-    <article class="authbox">
-      <h1>ثبت‌نام</h1>
-      <p class="authsub">حساب کاربری بسازید تا سفارش‌هایتان را در یک جا ببینید.</p>
-      <form id="auth-form" novalidate>
-        <label>نام و نام خانوادگی<input name="full_name" autocomplete="name" required></label>
-        <label>نام کاربری<input name="username" autocomplete="username" dir="ltr" required></label>
-        <label>رمز عبور (حداقل ۸ کاراکتر)<input name="password" type="password" autocomplete="new-password" dir="ltr" required></label>
-        <label>تکرار رمز عبور<input name="password_confirm" type="password" autocomplete="new-password" dir="ltr" required></label>
-        <p id="auth-msg" class="authmsg" role="alert"></p>
-        <button class="authbtn" type="submit">ثبت‌نام و دریافت کد</button>
-      </form>
-      <p class="authlink">حساب دارید؟ <a href="#login">ورود</a></p>
-    </article>`;
-  if (name === 'verify') {
-    const link = authRead_(AUTH_LINK);
-    return `
-    <article class="authbox">
-      <div class="auth-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
-      <h1>تأیید حساب</h1>
-      <p class="authsub">دکمه‌ی زیر را بزنید تا ربات کد تأیید را در تلگرام برایتان بفرستد. کد یک‌بار مصرف است و ۱۵ دقیقه اعتبار دارد.</p>
-      ${link
-        ? `<a class="authbtn linkbtn" href="${esc(link)}" target="_blank" rel="noopener">دریافت کد از ربات</a>`
-        : `<p class="authmsg err">لینک دریافت کد پیدا نشد. با همان مشخصات دوباره ثبت‌نام کنید تا لینک تازه بگیرید.</p>`}
-      <form id="auth-form" novalidate>
-        <label class="otp-wrap"><span class="otp-title">کد تأیید ۶ رقمی</span>
-          <span class="otp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" required class="otp-input"></label>
-        <p id="auth-msg" class="authmsg" role="alert"></p>
-        <button class="authbtn" type="submit">تأیید</button>
-      </form>
-      <p class="authlink"><a href="#register">ثبت‌نام با مشخصات دیگر</a></p>
-    </article>`;
-  }
-  if (name === 'forgot') return `
-    <article class="authbox">
-      <h1>بازیابی رمز عبور</h1>
-      <p class="authsub">نام کاربری حسابتان را بنویسید. سپس از ربات کد بازیابی می‌گیرید و در صفحه‌ی بعد وارد می‌کنید.</p>
-      <form id="auth-form" novalidate>
-        <label>نام کاربری<input name="identifier" autocomplete="username" dir="ltr" required></label>
-        <p id="auth-msg" class="authmsg" role="alert"></p>
-        <button class="authbtn" type="submit">ادامه</button>
-      </form>
-      <p class="authlink"><a href="#login">بازگشت به ورود</a></p>
-    </article>`;
-  if (name === 'reset') {
-    const link = authRead_(AUTH_LINK);
-    return `
-    <article class="authbox">
-      <h1>تنظیم رمز جدید</h1>
-      <p class="authsub">دکمه‌ی زیر را بزنید تا ربات کد بازیابی را در تلگرام بفرستد. کد یک‌بار مصرف است و ۱۵ دقیقه اعتبار دارد.</p>
-      ${link
-        ? `<a class="authbtn linkbtn" href="${esc(link)}" target="_blank" rel="noopener">دریافت کد از ربات</a>`
-        : `<p class="authmsg err">لینک پیدا نشد. از «فراموشی رمز» دوباره شروع کنید.</p>`}
-      <form id="auth-form" novalidate>
-        <label>کد بازیابی<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" required></label>
-        <label>رمز عبور جدید (حداقل ۸ کاراکتر)<input name="password" type="password" autocomplete="new-password" dir="ltr" required></label>
-        <label>تکرار رمز عبور جدید<input name="password_confirm" type="password" autocomplete="new-password" dir="ltr" required></label>
-        <p id="auth-msg" class="authmsg" role="alert"></p>
-        <button class="authbtn" type="submit">تغییر رمز</button>
-      </form>
-      <p class="authlink"><a href="#forgot">ارسال دوباره‌ی لینک</a></p>
-    </article>`;
-  }
-  if (name === 'login') return `
-    <article class="authbox">
-      <div class="auth-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-      <h1>ورود</h1>
-      <p class="authsub">با نام کاربری و رمز عبور وارد شوید.</p>
-      <form id="auth-form" novalidate>
-        <label>نام کاربری<input name="identifier" autocomplete="username" dir="ltr" required></label>
-        <label>رمز عبور<input name="password" type="password" autocomplete="current-password" dir="ltr" required></label>
-        <label class="checkrow"><input type="checkbox" name="remember" checked> مرا به خاطر بسپار</label>
-        <p id="auth-msg" class="authmsg ${flash ? 'ok' : ''}" role="alert">${esc(flash)}</p>
-        <button class="authbtn" type="submit">ورود</button>
-      </form>
-      <p class="authlink"><a href="#forgot">رمز عبور را فراموش کرده‌اید؟</a></p>
-      <p class="authlink">حساب ندارید؟ <a href="#register">ثبت‌نام</a></p>
-    </article>`;
-  return `
-    <article class="authbox">
-      <h1>حساب من</h1>
-      <ul class="authinfo" id="acct-info"><li><span>در حال بارگذاری…</span><span></span></li></ul>
-      <p id="auth-msg" class="authmsg" role="alert"></p>
-      <button class="authbtn ghost" id="auth-logout" type="button">خروج از حساب</button>
-    </article>`;
-}
-
-/* نمایش کد ۶ رقمی در کادرهای جدا؛ ورودی واقعی همان input مخفی است و فرم را تغییر نمی‌دهد */
-function authOtpBind_() {
-  const input = $('#auth-form input[name="code"]');
-  if (!input) return;
-  const boxes = Array.from(document.querySelectorAll('.otp i'));
-  const paint = () => {
-    const digits = String(input.value || '').replace(/\D/g, '').slice(0, 6);
-    boxes.forEach((box, i) => {
-      box.textContent = digits[i] || '';
-      box.classList.toggle('on', i === Math.min(digits.length, boxes.length - 1));
-    });
-  };
-  input.addEventListener('input', paint);
-  paint();
-}
-
-function authBind_(name) {
-  if (name === 'verify') authOtpBind_();
-  if (name === 'register') {
-    $('#auth-form').addEventListener('submit', async e => {
-      e.preventDefault();
-      const f = new FormData(e.target);
-      const data = Object.fromEntries(f.entries());
-      if (data.password !== data.password_confirm) return authShowMsg_(AUTH_MSG.password_mismatch, 'err');
-      const btn = e.target.querySelector('button'); btn.disabled = true;
-      const res = await authCall_('register', data);
-      btn.disabled = false;
-      if (!res.ok) return authShowMsg_(authErr_(res.error), 'err');
-      authStore_(AUTH_PENDING, res.username || data.username);
-      authStore_(AUTH_LINK, res.bot_link || null);
-      location.hash = '#verify';
-    });
-  }
-  if (name === 'verify') {
-    $('#auth-form').addEventListener('submit', async e => {
-      e.preventDefault();
-      const f = new FormData(e.target);
-      const btn = e.target.querySelector('button[type="submit"]'); btn.disabled = true;
-      const res = await authCall_('verify', { username: authRead_(AUTH_PENDING) || '', code: String(f.get('code') || '').trim() });
-      btn.disabled = false;
-      if (!res.ok) return authShowMsg_(authErr_(res.error), 'err');
-      authStore_(AUTH_PENDING, null);
-      authStore_(AUTH_LINK, null);
-      authStore_(AUTH_FLASH, 'حساب شما تأیید شد. اکنون وارد شوید.');
-      location.hash = '#login';
-    });
-  }
-  if (name === 'login') {
-    $('#auth-form').addEventListener('submit', async e => {
-      e.preventDefault();
-      const f = new FormData(e.target);
-      const btn = e.target.querySelector('button'); btn.disabled = true;
-      const res = await authCall_('login', {
-        identifier: String(f.get('identifier') || '').trim(),
-        password: String(f.get('password') || ''),
-        remember: !!f.get('remember')
-      });
-      btn.disabled = false;
-      authStore_(AUTH_FLASH, null);
-      if (!res.ok) {
-        if (res.error === 'not_verified') {
-          return authShowMsg_('حساب شما هنوز تأیید نشده. با همان مشخصات در «ثبت‌نام» لینک دریافت کد را بگیرید.', 'err');
-        }
-        return authShowMsg_(authErr_(res.error), 'err');
-      }
-      authSaveToken_(res.token, !!f.get('remember'));
-      authUpdateHeader_();
-      location.hash = '#account';
-    });
-  }
-  if (name === 'forgot') {
-    $('#auth-form').addEventListener('submit', async e => {
-      e.preventDefault();
-      const f = new FormData(e.target);
-      const identifier = String(f.get('identifier') || '').trim();
-      if (!identifier) return authShowMsg_('نام کاربری را وارد کنید.', 'err');
-      const btn = e.target.querySelector('button'); btn.disabled = true;
-      const res = await authCall_('forgot', { identifier });
-      btn.disabled = false;
-      if (!res.ok) return authShowMsg_(authErr_(res.error), 'err');
-      authStore_(AUTH_RESET, identifier);
-      authStore_(AUTH_LINK, res.bot_link || null);
-      location.hash = '#reset';
-    });
-  }
-  if (name === 'reset') {
-    $('#auth-form').addEventListener('submit', async e => {
-      e.preventDefault();
-      const f = new FormData(e.target);
-      const data = Object.fromEntries(f.entries());
-      if (data.password !== data.password_confirm) return authShowMsg_(AUTH_MSG.password_mismatch, 'err');
-      const btn = e.target.querySelector('button'); btn.disabled = true;
-      const res = await authCall_('reset', {
-        identifier: authRead_(AUTH_RESET),
-        code: String(data.code || '').trim(),
-        password: data.password,
-        password_confirm: data.password_confirm
-      });
-      btn.disabled = false;
-      if (!res.ok) return authShowMsg_(authErr_(res.error), 'err');
-      authStore_(AUTH_RESET, null);
-      authStore_(AUTH_LINK, null);
-      authStore_(AUTH_FLASH, 'رمز عبورت تغییر کرد. با رمز جدید وارد شو.');
-      location.hash = '#login';
-    });
-  }
-  if (name === 'account') {
-    const token = authToken_();
-    if (!token) { location.hash = '#login'; return; }
-    setTimeout(async () => {
-      const res = await authCall_('me', { token });
-      if (!res.ok) {
-        authClearToken_(); authUpdateHeader_();
-        authStore_(AUTH_FLASH, authErr_(res.error));
-        location.hash = '#login';
-        return;
-      }
-      const u = res.user;
-      const fmt = iso => { try { return new Date(iso).toLocaleDateString('fa-IR'); } catch (e) { return ''; } };
-      const rows = [['نام', u.full_name], ['نام کاربری', '@' + u.username], ...(u.email ? [['ایمیل', u.email]] : []), ['شناسه', u.user_id], ['تاریخ عضویت', fmt(u.created_at)], ['آخرین ورود', fmt(u.last_login_at)]];
-      const info = $('#acct-info');
-      if (info) info.innerHTML = rows.map(r => `<li><span>${esc(r[0])}</span><span>${esc(r[1])}</span></li>`).join('');
-    }, 0);
-    $('#auth-logout').addEventListener('click', async () => {
-      await authCall_('logout', { token });
-      authClearToken_(); authUpdateHeader_();
-      authStore_(AUTH_FLASH, 'با موفقیت خارج شدید.');
-      location.hash = '#login';
-    });
-  }
-}
-
-/* اگر آدرس یکی از صفحات حساب بود، همان را نشان بده و true برگردان */
-function authRoute_() {
-  const name = { '#register': 'register', '#verify': 'verify', '#login': 'login', '#account': 'account', '#forgot': 'forgot', '#reset': 'reset' }[location.hash];
-  if (!name) return false;
-  document.querySelectorAll('.hero, #profile, #promo, #slider, #home-top, #home-bottom, #q, #tabs, #catalog').forEach(el => { el.hidden = true; });
-  const page = $('#page');
-  page.innerHTML = authPageHtml_(name);
-  page.hidden = false;
-  authBind_(name);
-  window.scrollTo({ top: 0 });
-  return true;
-}
-
-setTimeout(authUpdateHeader_, 0);
-
 let current = 'all';
+let catalogState = 'loading';
 
 /* ---------- قیمت (با قیمت قبل از تخفیف خط‌خورده) ---------- */
 function priceHtml(it, unit) {
   if (it.price == null) return '<span class="soon">به‌زودی</span>';
-  const old = it.old != null ? `<s class="old">${fa(it.old)}</s>` : '';
-  return `${old}${fa(it.price)} <small>${esc(unit || C.currency)}</small>`;
+  const num = n => Number(n).toLocaleString('fa-IR');
+  const old = it.old != null ? `<s class="old">${num(it.old)}</s>` : '';
+  return `${old}${num(it.price)} <small>${esc(unit || C.currency)}</small>`;
 }
 
 /* ---------- اسلایدر ---------- */
@@ -1776,7 +1151,7 @@ function startSlider() {
 function renderSlider() {
   const cat = C.categories.find(c => c.id === C.slider.category);
   const items = cat ? shuffle(cat.items) : [];
-  if (!items.length) { $('#slider').innerHTML = ''; return; }
+  if (!items.length) { clearInterval(slideTimer); slideCount = 0; $('#slider').innerHTML = ''; return; }
 
   slideCount = items.length;
   slideIdx = 0;
@@ -1812,10 +1187,10 @@ let dragX = null, dragY = null, dragged = false;
 const sliderEl = $('#slider');
 
 sliderEl.addEventListener('pointerdown', e => {
+  dragged = false;
   if (!e.target.closest('.slides')) return;
   dragX = e.clientX;
   dragY = e.clientY;
-  dragged = false;
   clearInterval(slideTimer);
 });
 
@@ -1870,61 +1245,62 @@ function setStatic() {
     .join('');
 }
 
-/* ---------- پروفایل مشتری (فقط وقتی داخل تلگرام باز شده) ---------- */
-async function loadProfile() {
-  const el = $('#profile');
-  if (!CATALOG_URL || !tg || !tg.initData) {
-    if (/[?&]debug=1/.test(location.search)) {
-      el.hidden = false;
-      const dbg = tg ? ('platform=' + tg.platform + ', version=' + tg.version + ', unsafeUser=' + !!(tg.initDataUnsafe && tg.initDataUnsafe.user) + ', hashInUrl=' + (location.hash.indexOf('tgWebAppData') > -1)) : 'tg=false';
-      el.innerHTML = '<div class="psub">DEBUG: no initData (' + esc(dbg) + ')</div>';
-    } else { el.hidden = true; }
-    return;
-  }
-  try {
-    const url = CATALOG_URL.split('?')[0] + '?action=me&initData=' + encodeURIComponent(tg.initData);
-    const res = await fetch(url, { cache: 'no-store' });
-    const data = await res.json();
-    if (!data || !data.ok || !data.profile) {
-      if (/[?&]debug=1/.test(location.search)) {
-        el.hidden = false;
-        el.innerHTML = '<div class="psub">DEBUG: ' + esc(JSON.stringify(data)) + '</div>';
-        return;
-      }
-      el.hidden = true; return;
-    }
-    renderProfile(data.profile);
-  } catch (e) {
-    el.hidden = true;
-  }
-}
+/* ---------- حساب کاربری از خود تلگرام ----------
+   نام، آیدی و عکس از تلگرام می‌آید. سفارش‌ها از سرور ربات گرفته می‌شود (سرور initData را بررسی می‌کند). */
+let serverProfile = null;
+const tgUser = () => (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
+const tgName = u => [u.first_name, u.last_name].filter(Boolean).join(' ') || u.username || 'کاربر تلگرام';
+const tgPhoto = u => /^https:\/\//.test(u.photo_url || '') ? u.photo_url : '';
 
-function renderProfile(p) {
-  const el = $('#profile');
-  const initial = esc(String(p.name || '؟').trim().charAt(0));
-  const services = (p.activeServices || []).map(s => `
+function profileHtml(u) {
+  const p = serverProfile;
+  const name = tgName(u);
+  const photo = tgPhoto(u);
+  const services = ((p && p.activeServices) || []).map(s => `
       <div class="psvc">
         <span>${esc(s.name)}</span>
         <span>${esc(s.daysLeft)} روز مانده · تا ${esc(s.expiresAt)}</span>
       </div>`).join('');
-  el.hidden = false;
-  el.innerHTML = `
+  return `
     <div class="phead">
-      <div class="pavatar">${initial}</div>
+      <div class="pavatar">${esc(Array.from(name)[0])}${photo ? `<img src="${esc(photo)}" alt="" onerror="this.remove()">` : ''}</div>
       <div>
-        <div class="pname">${esc(p.name)}</div>
-        <div class="psub">${p.username ? '@' + esc(p.username) : ''}${p.joinedAt ? ' · عضویت از ' + esc(p.joinedAt) : ''}</div>
+        <div class="pname">${esc(name)}</div>
+        <div class="psub">${u.username ? '<bdi dir="ltr">@' + esc(u.username) + '</bdi> · ' : ''}آیدی: <bdi dir="ltr">${esc(u.id)}</bdi></div>
       </div>
     </div>
-    <div class="pstats">
+    ${p ? `<div class="pstats">
       <div><span>سفارش‌ها</span><b>${esc(p.orderCount)}</b></div>
       <div><span>سرویس فعال</span><b>${(p.activeServices || []).length}</b></div>
     </div>
-    ${services || '<div class="psub">سرویس فعالی ندارید.</div>'}
+    ${services || '<div class="psub">سرویس فعالی ندارید.</div>'}` : ''}
     <div class="pactions">
       <a class="pbtn" href="https://t.me/Fenadiin" target="_blank" rel="noopener">${ICONS.chat} پشتیبانی</a>
-      <button type="button" class="pbtn" id="profile-refresh">${ICONS.bolt} به‌روزرسانی</button>
+      <button type="button" class="pbtn profile-refresh">${ICONS.bolt} به‌روزرسانی</button>
     </div>`;
+}
+
+function renderProfile() {
+  const u = tgUser();
+  const el = $('#profile');
+  el.innerHTML = u ? profileHtml(u) : '';
+  el.hidden = !u || !isHome();
+  const photo = u ? tgPhoto(u) : '';
+  if (photo) $('#acct').innerHTML = `<img src="${esc(photo)}" alt="">`;
+}
+
+async function loadProfile() {
+  renderProfile();
+  if (!tgUser() || !tg.initData) return;
+  try {
+    const url = CATALOG_URL.split('?')[0] + '?action=me&initData=' + encodeURIComponent(tg.initData);
+    const res = await fetch(url, { cache: 'no-store' });
+    const data = await res.json();
+    if (!data || !data.ok || !data.profile) return;
+    serverProfile = data.profile;
+    renderProfile();
+    if (location.hash === '#account') route(true);
+  } catch (e) { /* مشخصات تلگرام همچنان نمایش داده می‌شود */ }
 }
 
 /* ---------- بنر تبلیغاتی ---------- */
@@ -2000,7 +1376,7 @@ function iconFor(text) {
 }
 /* متن بدون ایموجی ابتدای برچسب */
 function plain(text) {
-  return String(text ?? '').replace(/^[\p{Extended_Pictographic}️‍\s]+/u, '').trim();
+  return String(text ?? '').replace(/^[\p{Extended_Pictographic}\s]+/u, '').trim();
 }
 /* عنوان محصول: ایموجی ابتدای عنوان با آیکون جایگزین می‌شود؛ محصولات گیفت ایموجی خودشان را نگه می‌دارند */
 const LEAD_EMOJI = /^[\p{Extended_Pictographic}\uFE0F\u200D]/u;
@@ -2028,30 +1404,35 @@ function renderDock() {
   bindDockHover_();
 }
 
-/* دایره‌ی برجسته روی آیتمی که موس روی آن است حرکت می‌کند؛ بیرون از نوار به دکمه‌ی وسط برمی‌گردد */
+/* دایره‌ی برجسته روی آیتم صفحه‌ی فعلی؛ با موس موقتاً جابه‌جا می‌شود */
+function placeDot(item) {
+  const dot = $('#dock .dock-dot');
+  if (!dot) return;
+  dot.hidden = !item;
+  $('#dock').querySelectorAll('a').forEach(a => a.classList.toggle('active', a === item));
+  if (item) dot.style.transform = 'translateX(' + (item.offsetLeft + item.offsetWidth / 2) + 'px)';
+}
+
+function currentDockItem() {
+  const h = location.hash;
+  const key = h === '#shop' || h.startsWith('#p/') ? h : h === '#account' ? '' : '#top';
+  return Array.from(document.querySelectorAll('#dock a')).find(a => a.getAttribute('href') === key) || null;
+}
+
+function syncDock() { placeDot(currentDockItem()); }
+
 function bindDockHover_() {
   const dock = $('#dock');
-  const items = Array.from(dock.querySelectorAll(':scope > a, :scope > button'));
-  let dot = dock.querySelector('.dock-dot');
-  if (!dot) {
-    dot = document.createElement('span');
-    dot.className = 'dock-dot';
-    dot.setAttribute('aria-hidden', 'true');
-    dock.appendChild(dot);
-  }
-  const home = items.find(el => el.classList.contains('main')) || items[Math.floor(items.length / 2)];
-  const place = (item) => {
-    if (!item) return;
-    dot.innerHTML = '';
-    dot.style.transform = 'translateX(' + (item.offsetLeft + item.offsetWidth / 2) + 'px)';
-  };
-  items.forEach(el => {
-    el.addEventListener('mouseenter', () => place(el));
-    el.addEventListener('focus', () => place(el));
-    el.addEventListener('blur', () => place(home));
+  const dot = document.createElement('span');
+  dot.className = 'dock-dot';
+  dot.setAttribute('aria-hidden', 'true');
+  dock.appendChild(dot);
+  dock.querySelectorAll(':scope > a').forEach(el => {
+    el.addEventListener('mouseenter', () => placeDot(el));
+    el.addEventListener('blur', syncDock);
   });
-  dock.addEventListener('mouseleave', () => place(home));
-  place(home);
+  dock.addEventListener('mouseleave', syncDock);
+  syncDock();
 }
 
 function renderTabs() {
@@ -2089,9 +1470,17 @@ function renderCatalog() {
         <div class="grid">${items.map(it => card(it, c)).join('')}</div>
       </section>`;
   }
-  $('#catalog').innerHTML = html || `<p class="empty">${esc(C.emptyText)}</p>`;
+  $('#catalog').innerHTML = catalogState === 'ready' ? (html || `<p class="empty">${esc(C.emptyText)}</p>`) : statusHtml();
   updateHome();
 }
+
+function statusHtml() {
+  if (catalogState === 'loading') return '<p class="empty">در حال دریافت محصولات…</p>';
+  return `<div class="empty">دریافت محصولات ممکن نشد.<br>
+    <button type="button" class="sbtn retry" style="margin-inline:auto">تلاش دوباره</button>
+    <a class="sbtn" href="${esc(C.bot)}" target="_blank" rel="noopener">مشاهده در ربات</a></div>`;
+}
+document.addEventListener('click', e => { if (e.target.closest('.retry')) loadLiveCatalog(); });
 
 /* ---------- بخش‌های صفحه‌ی اصلی ---------- */
 function homeBlocks() {
@@ -2164,7 +1553,7 @@ function faqHtml() {
 
 function updateHome() {
   const showHome = current === 'all' && !$('#q').value.trim();
-  $('#home-top').innerHTML = showHome ? homeBlocks() : '';
+  $('#home-top').innerHTML = showHome ? (catalogState === 'ready' ? homeBlocks() : statusHtml()) : '';
   $('#home-bottom').innerHTML = showHome ? advantagesHtml() + testimonialsHtml() + faqHtml() : '';
 }
 
@@ -2192,8 +1581,25 @@ function pageHtml(key) {
   return `<article class="pagebox"><h1>${esc(p.title)}</h1>${body}${posts}${links}${back}</article>`;
 }
 
-function route() {
-  if (authRoute_()) return;
+function accountHtml() {
+  const u = tgUser();
+  const back = '<a class="back" href="#top">← بازگشت به فروشگاه</a>';
+  if (!u) return `<article class="pagebox"><h1>حساب کاربری</h1><p>برای دیدن حساب خود، فروشگاه را از داخل ربات تلگرام باز کنید.</p><a class="sbtn" href="${esc(C.bot)}" target="_blank" rel="noopener">ورود به ربات</a><br>${back}</article>`;
+  return `<section class="pcard">${profileHtml(u)}</section>${back}`;
+}
+
+function isHome() {
+  return location.hash !== '#shop' && location.hash !== '#account' && !location.hash.startsWith('#p/');
+}
+
+function route(keepScroll) {
+  syncDock();
+  if (isHome() && (current !== 'all' || $('#q').value)) {
+    current = 'all';
+    $('#q').value = '';
+    renderTabs();
+    renderCatalog();
+  }
   const m = location.hash.match(/^#p\/([\w-]+)/);
   const page = $('#page');
   const HOME = ['.hero', '#profile', '#promo', '#slider', '#tabs', '#home-top', '#home-bottom'];
@@ -2207,9 +1613,9 @@ function route() {
       if (sel === '#profile' || sel === '#promo') el.hidden = !el.innerHTML.trim();
     });
   };
-  if (m) {
+  if (m || location.hash === '#account') {
     setParts([]);
-    page.innerHTML = pageHtml(m[1]);
+    page.innerHTML = m ? pageHtml(m[1]) : accountHtml();
     page.hidden = false;
     window.scrollTo({ top: 0 });
     return;
@@ -2217,7 +1623,7 @@ function route() {
   page.hidden = true;
   page.innerHTML = '';
   setParts(location.hash === '#shop' ? SHOP : HOME);
-  window.scrollTo({ top: 0 });
+  if (keepScroll !== true) window.scrollTo({ top: 0 });
 }
 
 /* ---------- پنل ---------- */
@@ -2267,11 +1673,18 @@ $('#q').addEventListener('input', renderCatalog);
 
 function applyTheme(t) {
   document.documentElement.dataset.theme = t;
-  try { localStorage.setItem('vexon-theme', t); } catch (e) {}
   $('#theme').innerHTML = t === 'dark' ? ICONS.sun : ICONS.moon;
 }
-$('#theme').addEventListener('click', () =>
-  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+$('#theme').addEventListener('click', () => {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('vexon-theme-choice', t); } catch (e) {}
+  applyTheme(t);
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+  let saved = null;
+  try { saved = localStorage.getItem('vexon-theme-choice'); } catch (err) {}
+  if (!saved) applyTheme(e.matches ? 'dark' : 'light');
+});
 
 /* لینک‌های t.me داخل خود تلگرام باز شوند */
 const tg = window.Telegram && window.Telegram.WebApp;
@@ -2299,21 +1712,29 @@ if (tg) { tg.ready(); tg.expand(); }
    در غیر این صورت، یا در صورت خطا، همان داده‌ی داخل صفحه نمایش داده می‌شود. */
 const CATALOG_URL = "https://script.google.com/macros/s/AKfycbyeJZgowCaNhK2E1eUQsBhuHmOZOVGQaILDI8F_aXkUL9Ju7hJagzMm_ITy6nqNAfpMpA/exec?action=catalog";
 
+/* قیمت‌ها «هزار تومان»اند؛ عدد ۱۰۰٬۰۰۰ به بالا یعنی به تومان ثبت شده و تبدیل می‌شود */
+function toThousand(v) {
+  const n = Number(v);
+  if (v == null || !(n > 0)) return null;
+  return n >= 100000 ? n / 1000 : n;
+}
+
 function buildLiveContent(d) {
   const products = (d.products || []).filter(p => p.inStock !== false);
+  const labels = [...new Set([...(d.categories || []), ...products.map(p => p.category)])].filter(Boolean);
   const cats = [];
-  (d.categories || []).forEach((label, i) => {
+  labels.forEach((label, i) => {
     const items = products.filter(p => p.category === label).map(p => {
-      const price = (p.price == null || Number(p.price) <= 0) ? null : Number(p.price);
-      const old = (p.oldPrice != null && price != null && Number(p.oldPrice) > price) ? Number(p.oldPrice) : null;
+      const price = toThousand(p.price);
+      const old = toThousand(p.oldPrice);
       const out = { title: p.name, sub: p.subcategory || '', price: price };
       if (p.id) out.link = `${C.bot}?start=${encodeURIComponent(p.id)}`;
-      if (old != null) out.old = old;
+      if (old != null && price != null && old > price) { out.old = old; out.badge = 'تخفیف'; }
       if (Array.isArray(p.tags) && p.tags.length) out.tags = p.tags;
       return out;
     });
     if (!items.length) return;
-    const known = C.categories.find(c => c.label === label);
+    const known = C.categories.find(c => plain(c.label) === plain(label));
     cats.push({
       id: known ? known.id : 'live' + i,
       label: label,
@@ -2322,8 +1743,11 @@ function buildLiveContent(d) {
       items: items
     });
   });
-  if (!cats.some(c => c.id === C.slider.category)) return null;
-  return Object.assign({}, C, { categories: cats });
+  const main = cats.find(c => c.id === 'vpn' || /فیلترشکن|vpn/i.test(c.label)) || cats[0];
+  return Object.assign({}, C, {
+    categories: cats,
+    slider: Object.assign({}, C.slider, { category: main ? main.id : '' })
+  });
 }
 
 /* متن صفحات، سؤالات، مزایا، فوتر و وبلاگ از پنل مدیریت (اگر ذخیره شده باشد) */
@@ -2338,29 +1762,28 @@ function applyContent(c) {
 }
 
 async function loadLiveCatalog() {
-  if (!CATALOG_URL) return;
+  catalogState = 'loading';
+  renderCatalog();
   try {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 6000);
+    const timer = setTimeout(() => ctrl.abort(), 20000);
     const res = await fetch(CATALOG_URL, { cache: 'no-store', signal: ctrl.signal });
     clearTimeout(timer);
-    if (!res.ok) return;
     const data = await res.json();
-    if (!data || !data.ok) return;
-    const next = Array.isArray(data.categories) ? buildLiveContent(data) : null;
-    if (next) {
-      C = next;
-      if (typeof current !== 'undefined' && current !== 'all' && !C.categories.some(c => c.id === current)) current = 'all';
-    }
+    if (!res.ok || !data || !data.ok || !Array.isArray(data.categories)) throw new Error('catalog');
+    C = buildLiveContent(data);
+    if (current !== 'all' && !C.categories.some(c => c.id === current)) current = 'all';
+    catalogState = 'ready';
     applyContent(data.content);
+    setStatic();
     renderPromo();
     renderSlider();
     renderTabs();
     renderCatalog();
-    setStatic();
-    route();
+    route(true);
   } catch (e) {
-    /* خطا: همان داده‌ی داخلی صفحه باقی می‌ماند */
+    catalogState = 'error';
+    renderCatalog();
   }
 }
 
@@ -2372,7 +1795,8 @@ renderDock();
 renderPromo();
 renderTabs();
 renderCatalog();
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', () => route());
+window.addEventListener('resize', syncDock);
 /* دکمه‌ی بازگشت به بالا */
 (function () {
   const btn = $('#totop');
@@ -2385,7 +1809,7 @@ window.addEventListener('hashchange', route);
 route();
 loadLiveCatalog();
 loadProfile();
-$('#profile').addEventListener('click', e => { if (e.target.closest('#profile-refresh')) loadProfile(); });
+document.addEventListener('click', e => { if (e.target.closest('.profile-refresh')) loadProfile(); });
 </script>
 </body>
 </html>
