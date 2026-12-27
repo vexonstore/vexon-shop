@@ -1259,7 +1259,7 @@ function profileHtml(u) {
   const services = ((p && p.activeServices) || []).map(s => `
       <div class="psvc">
         <span>${esc(s.name)}</span>
-        <span>${esc(s.daysLeft)} روز مانده · تا ${esc(s.expiresAt)}</span>
+        <span>${s.daysLeft == null ? 'بدون محدودیت زمان' : esc(s.daysLeft) + ' روز مانده · تا ' + esc(s.expiresAt)}</span>
       </div>`).join('');
   return `
     <div class="phead">
@@ -1293,8 +1293,11 @@ async function loadProfile() {
   renderProfile();
   if (!tgUser() || !tg.initData) return;
   try {
-    const url = CATALOG_URL.split('?')[0] + '?action=me&initData=' + encodeURIComponent(tg.initData);
-    const res = await fetch(url, { cache: 'no-store' });
+    const res = await fetch(CATALOG_URL.split('?')[0], {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ siteAction: 'tgMe', initData: tg.initData })
+    });
     const data = await res.json();
     if (!data || !data.ok || !data.profile) return;
     serverProfile = data.profile;
@@ -1712,11 +1715,11 @@ if (tg) { tg.ready(); tg.expand(); }
    در غیر این صورت، یا در صورت خطا، همان داده‌ی داخل صفحه نمایش داده می‌شود. */
 const CATALOG_URL = "https://script.google.com/macros/s/AKfycbyeJZgowCaNhK2E1eUQsBhuHmOZOVGQaILDI8F_aXkUL9Ju7hJagzMm_ITy6nqNAfpMpA/exec?action=catalog";
 
-/* قیمت‌ها «هزار تومان»اند؛ عدد ۱۰۰٬۰۰۰ به بالا یعنی به تومان ثبت شده و تبدیل می‌شود */
+/* قیمت‌ها «هزار تومان»اند؛ عدد ۱۰۰۰ به بالا یعنی به تومان ثبت شده و تبدیل می‌شود */
 function toThousand(v) {
   const n = Number(v);
   if (v == null || !(n > 0)) return null;
-  return n >= 100000 ? n / 1000 : n;
+  return n >= 1000 ? n / 1000 : n;
 }
 
 function buildLiveContent(d) {
