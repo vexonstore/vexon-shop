@@ -740,6 +740,46 @@ h2 svg { color: var(--accent); margin-inline-end: 4px; }
 /* نمایش یک دسته: بخش‌های صفحه‌ی اصلی پنهان می‌شوند و فقط محصولات دسته نشان داده می‌شود */
 body.cat-mode .hero, body.cat-mode #slider, body.cat-mode #promo, body.cat-mode #profile, body.cat-mode #home-top { display: none !important; }
 nav.tabs { margin-top: 6px; }
+
+/* ===== افکت‌ها ===== */
+.totop .ring { position: absolute; left: -7px; top: -7px; width: 60px; height: 60px; transform: rotate(-90deg); pointer-events: none; }
+.totop .ring circle { fill: none; stroke: #2563eb; stroke-width: 3.5; stroke-linecap: round; }
+.dock { transform-origin: 50% 100%; transition: transform .3s ease; }
+.dock.mini { transform: translateX(-50%) scale(.76); }
+.card { animation: none !important; cursor: default; }
+.card[data-k] { cursor: pointer; }
+.card.pre { opacity: 0; }
+.card.sale { overflow: hidden; }
+.priceline { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; }
+.fav { flex: none; width: 32px; height: 32px; padding: 6px; border: 0; border-radius: 50%; background: var(--chip); cursor: pointer; }
+.fav svg { width: 100%; height: 100%; fill: none; stroke: var(--muted); stroke-width: 2; }
+.fav.on svg { fill: #ef4444; stroke: #ef4444; }
+.skel .sk { height: 150px; border-radius: 16px; padding: 16px; border: 1px solid var(--line); background: var(--surface); }
+.sk i { display: block; height: 12px; margin-bottom: 14px; border-radius: 8px; background: linear-gradient(100deg, var(--chip) 35%, var(--line) 50%, var(--chip) 65%); background-size: 250% 100%; animation: sk 1.2s linear infinite; }
+.sk i:nth-child(2) { width: 60%; }
+.sk i:nth-child(3) { height: 34px; margin: 34px 0 0; }
+@keyframes sk { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+.pring { position: relative; flex: none; width: 76px; height: 76px; display: grid; place-items: center; }
+.pring > svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.pring circle { fill: none; stroke: #7dd3fc; stroke-width: 5; stroke-linecap: round; }
+.pring.low circle { stroke: #fb7185; }
+.plane { position: fixed; z-index: 60; width: 34px; height: 34px; margin: -17px; pointer-events: none; fill: #14c4e8; filter: drop-shadow(0 4px 10px rgba(20, 196, 232, .7)); }
+.greet { position: fixed; top: max(12px, env(safe-area-inset-top, 0px)); left: 16px; right: 16px; max-width: 400px; margin: auto; z-index: 55; padding: 12px 16px; border-radius: 18px; text-align: center; font-weight: 800; color: #fff; background: linear-gradient(135deg, #2563eb, #7c3aed); box-shadow: 0 14px 30px -12px rgba(37, 99, 235, .8); pointer-events: none; }
+.confetti { position: fixed; top: -14px; width: 8px; height: 13px; border-radius: 2px; z-index: 58; pointer-events: none; }
+.zoom { position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center; background: rgba(2, 8, 30, .6); }
+.zoom[hidden] { display: none; }
+.zbox { width: min(560px, 100%); max-height: 85%; overflow: auto; padding: 22px 18px calc(22px + env(safe-area-inset-bottom, 0px)); border-radius: 28px 28px 0 0; background: var(--solid); color: var(--fg); }
+.zbox h3 { margin: 0 0 6px; font-size: 18px; }
+.zbox p { color: var(--muted); font-size: 13px; }
+.zbox .price { font-size: 22px; font-weight: 900; color: var(--accent); margin: 12px 0; }
+.zbox .buy { padding: 13px; font-size: 15px; color: #fff; background: linear-gradient(90deg, #2563eb, #0891b2); }
+.zclose { display: block; margin: 10px auto 0; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+#intro { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1000; background: #000; }
+@media (prefers-reduced-motion: no-preference) {
+  .card.sale::after { content: ""; position: absolute; top: -20%; bottom: -20%; width: 35%; left: -60%; transform: skewX(-18deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .28), transparent); animation: shine 3.6s ease-in-out infinite; pointer-events: none; }
+  @keyframes shine { 0%, 55% { left: -60%; } 90%, 100% { left: 140%; } }
+}
+@media (prefers-reduced-motion: reduce) { .dock { transition: none; } .sk i { animation: none; } }
 </style>
 </head>
 <body>
@@ -1278,18 +1318,20 @@ function heroHtml(u) {
   const p = serverProfile;
   const name = tgName(u);
   const photo = tgPhoto(u);
+  const t = ((p && p.activeServices) || []).filter(s => s.daysLeft != null && s.totalDays > 0).sort((a, b) => a.daysLeft - b.daysLeft)[0];
+  const ring = t ? `<svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="35" pathLength="100" stroke-dasharray="${Math.max(2, Math.min(100, t.daysLeft / t.totalDays * 100))} 100"/></svg>` : '';
   return `
     <div class="phead">
-      <div class="pavatar">${esc(Array.from(name)[0])}${photo ? `<img src="${esc(photo)}" alt="" onerror="this.remove()">` : ''}</div>
+      <div class="pring${t && t.daysLeft <= 5 ? ' low' : ''}"${t ? ` title="${esc(t.daysLeft)} روز مانده"` : ''}>${ring}<div class="pavatar">${esc(Array.from(name)[0])}${photo ? `<img src="${esc(photo)}" alt="" onerror="this.remove()">` : ''}</div></div>
       <div>
         <div class="pname">${esc(name)}</div>
         <div class="psub">${u.username ? '<bdi dir="ltr">@' + esc(u.username) + '</bdi> · ' : ''}آیدی <bdi dir="ltr">${esc(u.id)}</bdi></div>
       </div>
     </div>
     ${p ? `<div class="pstats">
-      <div><b>${faNum(p.orderCount)}</b><span>سفارش</span></div>
-      <div><b>${faNum((p.activeServices || []).length)}</b><span>سرویس فعال</span></div>
-      <div><b>${thousand(p.paidTotal)}</b><span>هزار تومان خرید</span></div>
+      <div><b data-n="${Number(p.orderCount) || 0}">${faNum(p.orderCount)}</b><span>سفارش</span></div>
+      <div><b data-n="${(p.activeServices || []).length}">${faNum((p.activeServices || []).length)}</b><span>سرویس فعال</span></div>
+      <div><b data-n="${(Number(p.paidTotal) >= 1000 ? Math.round(p.paidTotal / 100) / 10 : Number(p.paidTotal)) || 0}">${thousand(p.paidTotal)}</b><span>هزار تومان خرید</span></div>
     </div>` : ''}`;
 }
 
@@ -1513,14 +1555,24 @@ function renderTabs() {
   ).join('');
 }
 
+const store = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let favs = store.get('vexon-fav', []);
+const favKey = it => String(it.link || it.title);
+const favFirst = list => [...list].sort((a, b) => favs.includes(favKey(b)) - favs.includes(favKey(a)));
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C3 14 2.5 9 4.5 6.500C6.500 4 10 4.500 12 7.500C14 4.500 17.500 4 19.500 6.500C21.500 9 21 14 12 20Z"/></svg>';
+
 function card(it, cat) {
   const link = it.link || C.bot;
+  const k = favKey(it), on = favs.includes(k);
   return `
-    <article class="card">
+    <article class="card${it.old != null ? ' sale' : ''}" data-k="${esc(k)}" data-cat="${esc(cat.id)}">
       ${it.badge ? `<span class="badge">${esc(it.badge)}</span>` : ''}
       <div class="title">${titleHtml(it, cat)}</div>
       ${it.sub ? `<div class="sub">${esc(it.sub)}</div>` : ''}
-      <div class="price">${priceHtml(it, it.unit)}</div>
+      <div class="priceline"><div class="price">${priceHtml(it, it.unit)}</div><button type="button" class="fav${on ? ' on' : ''}" aria-pressed="${on}" aria-label="محبوب">${HEART}</button></div>
       <a class="buy" href="${esc(link)}" target="_blank" rel="noopener">${ctaHtml(it.cta || cat.cta)}</a>
     </article>`;
 }
@@ -1538,7 +1590,7 @@ function renderCatalog() {
       <section class="group" id="${esc(c.id)}">
         <h2>${esc(c.label)}</h2>
         ${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}
-        <div class="grid">${items.map(it => card(it, c)).join('')}</div>
+        <div class="grid">${favFirst(items).map(it => card(it, c)).join('')}</div>
       </section>`;
   }
   $('#catalog').innerHTML = catalogState === 'ready' ? (html || `<p class="empty">${esc(C.emptyText)}</p>`) : statusHtml();
@@ -1546,7 +1598,7 @@ function renderCatalog() {
 }
 
 function statusHtml() {
-  if (catalogState === 'loading') return '<p class="empty">در حال دریافت محصولات…</p>';
+  if (catalogState === 'loading') return `<div class="grid skel" role="status" aria-label="در حال دریافت محصولات">${'<div class="sk"><i></i><i></i><i></i></div>'.repeat(4)}</div>`;
   return `<div class="empty">دریافت محصولات ممکن نشد.<br>
     <button type="button" class="sbtn retry" style="margin-inline:auto">تلاش دوباره</button>
     <a class="sbtn" href="${esc(C.bot)}" target="_blank" rel="noopener">مشاهده در ربات</a></div>`;
@@ -1557,6 +1609,7 @@ document.addEventListener('click', e => { if (e.target.closest('.retry')) loadLi
 function homeBlocks() {
   const all = C.categories.flatMap(c => c.items.map(it => ({ it, cat: c })));
   const blocks = [
+    { title: '❤️ محبوب‌های من', pick: x => favs.includes(favKey(x.it)) },
     { title: '🔥 پرفروش‌ترین‌ها', pick: x => (x.it.tags || []).includes('bestseller') },
     { title: '🆕 محصولات جدید', pick: x => (x.it.tags || []).includes('new') },
     { title: '🏷 محصولات تخفیف‌دار', pick: x => x.it.old != null },
@@ -1749,7 +1802,12 @@ function applyTheme(t) {
 $('#theme').addEventListener('click', () => {
   const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem('vexon-theme-choice', t); } catch (e) {}
-  applyTheme(t);
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return applyTheme(t);
+  const r = $('#theme').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(() => applyTheme(t)).ready.then(() => document.documentElement.animate(
+    { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+    { duration: 650, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }));
 });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
   let saved = null;
@@ -1883,6 +1941,347 @@ route();
 loadLiveCatalog();
 loadProfile();
 document.addEventListener('click', e => { if (e.target.closest('.profile-refresh')) loadProfile(); });
+</script>
+<script>
+/* ===== افکت‌ها ===== */
+(function () {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const inTg = !!(tg && tg.initData);
+  const haptic = (type = 'light') => { try { tg.HapticFeedback.impactOccurred(type); } catch (e) {} };
+
+  /* حلقه‌ی دور دکمه‌ی بالا + کوچک شدن نوار پایین */
+  const top = $('#totop'), dock = $('#dock');
+  top.insertAdjacentHTML('beforeend', '<svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" pathLength="100" stroke-dasharray="0 100"/></svg>');
+  const arc = top.querySelector('.ring circle');
+  let last = scrollY;
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const f = max > 400 ? Math.max(0, Math.min(1, (scrollY - 400) / (max - 400))) : 0;
+    arc.style.strokeDasharray = (f * 100) + ' 100';
+    arc.style.opacity = f > .004 ? 1 : 0;
+    if (scrollY < 80 || scrollY < last - 6) dock.classList.remove('mini');
+    else if (scrollY > last + 6) dock.classList.add('mini');
+    last = scrollY;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* لرزش لمسی */
+  document.addEventListener('click', e => { if (e.target.closest('button, a, summary, .card[data-k]')) haptic(); }, true);
+
+  /* ورود نرم کارت‌ها */
+  let quiet = false;
+  const io = !calm && 'IntersectionObserver' in window && new IntersectionObserver(list => {
+    let i = 0;
+    list.forEach(en => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      en.target.classList.remove('pre');
+      en.target.animate([{ opacity: 0, transform: 'translateY(26px) scale(.96)' }, { opacity: 1, transform: 'none' }],
+        { duration: 480, delay: (i++ % 4) * 80, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+    });
+  });
+  const reveal = () => {
+    if (!io || quiet) return;
+    document.querySelectorAll('.card:not([data-seen])').forEach(c => { c.dataset.seen = 1; c.classList.add('pre'); io.observe(c); });
+  };
+  ['#catalog', '#home-top', '#home-bottom'].forEach(s => new MutationObserver(reveal).observe($(s), { childList: true, subtree: true }));
+  reveal();
+
+  /* محبوب‌ها */
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.fav');
+    if (!btn) return;
+    const k = btn.closest('.card').dataset.k;
+    const on = !favs.includes(k);
+    favs = on ? [...favs, k] : favs.filter(x => x !== k);
+    store.set('vexon-fav', favs);
+    document.querySelectorAll('.card[data-k]').forEach(c => {
+      if (c.dataset.k !== k) return;
+      const b = c.querySelector('.fav');
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on);
+    });
+    if (on && !calm) btn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.6)' }, { transform: 'scale(.9)' }, { transform: 'scale(1)' }], { duration: 450 });
+    setTimeout(() => {
+      const y = scrollY;
+      quiet = true;
+      renderCatalog();
+      scrollTo(0, y);
+      setTimeout(() => { quiet = false; }, 50);
+    }, 500);
+  });
+
+  /* باز شدن کارت */
+  document.body.insertAdjacentHTML('beforeend', '<div class="zoom" hidden><div class="zbox" role="dialog" aria-modal="true"></div></div>');
+  const zoom = document.querySelector('.zoom'), zbox = zoom.firstElementChild;
+  const closeZoom = () => { zoom.hidden = true; };
+  document.addEventListener('click', e => {
+    if (e.target === zoom || e.target.closest('.zclose')) return closeZoom();
+    const c = e.target.closest('.card[data-k]');
+    if (!c || e.target.closest('a, button')) return;
+    const cat = C.categories.find(x => x.id === c.dataset.cat);
+    const sub = c.querySelector('.sub');
+    zbox.innerHTML = `<h3>${c.querySelector('.title').innerHTML}</h3>
+      ${sub ? `<p>${sub.innerHTML}</p>` : ''}
+      ${cat ? `<p>دسته: ${esc(plain(cat.label))}</p>${cat.note ? `<p>${esc(cat.note)}</p>` : ''}` : ''}
+      <div class="price">${c.querySelector('.price').innerHTML}</div>
+      ${c.querySelector('.buy').outerHTML}
+      <button type="button" class="zclose">بستن</button>`;
+    zoom.hidden = false;
+    if (!calm) {
+      zoom.animate({ opacity: [0, 1] }, 200);
+      const r = c.getBoundingClientRect(), t = zbox.getBoundingClientRect();
+      zbox.animate([{ transform: `translate(${r.left + r.width / 2 - t.left - t.width / 2}px, ${r.top - t.top}px) scale(${r.width / t.width})`, opacity: .3 }, { transform: 'none', opacity: 1 }],
+        { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+  });
+  addEventListener('hashchange', closeZoom);
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeZoom(); });
+
+  /* پرواز به ربات */
+  function fly(from) {
+    const r = from.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    document.body.insertAdjacentHTML('beforeend', '<svg class="plane" viewBox="0 0 24 24"><path d="M1 10L23 2L18 21L11.500 16L8 20V14L18 6L6 13Z"/></svg>');
+    const p = document.body.lastElementChild;
+    p.style.left = x + 'px';
+    p.style.top = y + 'px';
+    const dx = innerWidth - x - 30, dy = 30 - y;
+    p.animate([{ transform: 'translate(0,0) scale(.6)' }, { transform: `translate(${dx * .2}px, ${dy * .65}px) scale(1.5) rotate(8deg)`, offset: .55 }, { transform: `translate(${dx}px, ${dy}px) scale(.5) rotate(25deg)`, opacity: 0 }],
+      { duration: 700, easing: 'ease-in', fill: 'forwards' });
+    setTimeout(() => p.remove(), 720);
+  }
+  window.addEventListener('click', e => {
+    const a = e.target.closest('a.buy[href^="https://t.me/"]');
+    if (!a || calm) return;
+    haptic('medium');
+    fly(a);
+    if (!inTg || !tg.openTelegramLink) return;   /* بیرون تلگرام لینک فوراً باز می‌شود */
+    e.preventDefault();
+    e.stopPropagation();
+    setTimeout(() => {
+      tg.openTelegramLink(a.href);
+      if (a.href.startsWith('https://t.me/VEXONXBot?')) tg.close();
+    }, 600);
+  }, true);
+
+  /* شمارش آمار + جشن سرویس جدید */
+  const counted = new WeakSet();
+  function onPanel() {
+    document.querySelectorAll('[data-n]').forEach(el => {
+      if (counted.has(el) || calm || !el.offsetParent) return;
+      counted.add(el);
+      const n = Number(el.dataset.n), final = el.textContent, t0 = performance.now();
+      const step = now => {
+        const k = Math.min(1, (now - t0) / 1100);
+        el.textContent = k < 1 ? Math.round(n * (1 - Math.pow(1 - k, 3))).toLocaleString('fa-IR') : final;
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    if (location.hash !== '#account' || !serverProfile) return;
+    const seen = store.get('vexon-seen-services', []);
+    const fresh = (serverProfile.activeServices || []).map(s => s.orderId).filter(id => id && !seen.includes(id));
+    if (!fresh.length) return;
+    store.set('vexon-seen-services', [...seen, ...fresh].slice(-50));
+    if (calm) return;
+    haptic('heavy');
+    const colors = ['#f59e0b', '#14c4e8', '#ef4444', '#34d399', '#a78bfa'];
+    for (let i = 0; i < 70; i++) {
+      const s = document.createElement('i');
+      s.className = 'confetti';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.background = colors[i % colors.length];
+      document.body.appendChild(s);
+      s.animate([{ transform: 'none' }, { transform: `translate(${Math.random() * 120 - 60}px, ${innerHeight + 40}px) rotate(${Math.random() * 900}deg)` }],
+        { duration: 1600 + Math.random() * 1400, delay: Math.random() * 500, easing: 'ease-in', fill: 'both' }).onfinish = () => s.remove();
+    }
+  }
+  ['#page', '#profile'].forEach(s => new MutationObserver(onPanel).observe($(s), { childList: true, subtree: true }));
+
+  /* خوشامدگویی */
+  function greet() {
+    const u = tgUser();
+    if (!u) return;
+    const h = new Date().getHours();
+    const hi = h >= 5 && h < 12 ? 'صبح بخیر' : h >= 12 && h < 16 ? 'ظهر بخیر' : h >= 16 && h < 19 ? 'عصر بخیر' : 'شب بخیر';
+    const d = document.createElement('div');
+    d.className = 'greet';
+    d.textContent = `${hi}، ${u.first_name || tgName(u)} 👋`;
+    document.body.appendChild(d);
+    d.animate([{ opacity: 0, transform: 'translateY(-30px)' }, { opacity: 1, transform: 'none', offset: .1 }, { opacity: 1, transform: 'none', offset: .85 }, { opacity: 0, transform: 'translateY(-30px)' }],
+      { duration: 3500, fill: 'forwards' }).onfinish = () => d.remove();
+  }
+
+  /* انیمیشن ورود: فقط اولین بار */
+  function intro(done) {
+    if (calm || store.get('vexon-intro-seen', false)) return done();
+    const cv = document.createElement('canvas');
+    cv.id = 'intro';
+    document.body.appendChild(cv);
+    let raf, over = false;
+    const finish = () => { if (over) return; over = true; cancelAnimationFrame(raf); cv.remove(); store.set('vexon-intro-seen', true); done(); };
+    try {
+      const x = cv.getContext('2d');
+const TAU=Math.PI*2,BLUE='0,120,237',VIO='139,92,246';
+const clamp=v=>v<0?0:v>1?1:v;
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=v=>v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;
+const out=v=>1-Math.pow(1-v,3);
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const P=Array.from({length:520},()=>({a:rnd()*TAU,r:rnd(),z:.3+rnd()*1.4,s:rnd(),v:rnd()<.55?BLUE:VIO}));
+const TRAILS=Array.from({length:26},(_,i)=>({a:i/26*TAU+rnd()*.3,d:rnd()*.5,v:i%2?BLUE:VIO}));
+const logo=null;
+
+let W,H,S,DPR;
+function size(){DPR=Math.min(devicePixelRatio||1,2);W=cv.width=Math.round(innerWidth*DPR);H=cv.height=Math.round(innerHeight*DPR);S=Math.min(W/1150,H/760)}
+addEventListener('resize',size);size();
+
+function glow(px,py,r,col,a){const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2)}
+function dot(px,py,r,col,a){x.fillStyle=`rgba(${col},${clamp(a)})`;x.beginPath();x.arc(px,py,r,0,TAU);x.fill()}
+
+/* لایه‌ی لوگو: کروم تیره با برق نور */
+const L=document.createElement('canvas');L.width=1100;L.height=300;const l=L.getContext('2d');
+function makeLogo(sweep){
+  l.clearRect(0,0,1100,300);l.globalCompositeOperation='source-over';
+  const face=l.createLinearGradient(0,-78,0,78);
+  [[0,'#f4f8ff'],[.28,'#8794b4'],[.5,'#1c2340'],[.52,'#5d6c9a'],[.75,'#c9d4f2'],[1,'#3a3f6b']].forEach(s=>face.addColorStop(...s));
+  if(logo){const k=Math.min(1000/logo.width,260/logo.height);l.drawImage(logo,550-logo.width*k/2,150-logo.height*k/2,logo.width*k,logo.height*k)}
+  else{
+    l.direction='ltr';l.textAlign='center';l.textBaseline='middle';l.font='900 210px Mayon';
+    const w=l.measureText('VEXON').width,k=Math.min(1,1000/w);
+    l.save();l.translate(550,150);l.scale(k,1);
+    for(let i=14;i>0;i--){l.fillStyle=`rgb(${8+(14-i)*3},${14+(14-i)*4},${44+(14-i)*7})`;l.fillText('VEXON',0,i)}
+    l.fillStyle=face;l.fillText('VEXON',0,0);
+    l.lineWidth=2;l.strokeStyle='rgba(190,215,255,.75)';l.strokeText('VEXON',0,0);l.restore();
+  }
+  l.globalCompositeOperation='source-atop';
+  const px=-300+sweep*1700,g=l.createLinearGradient(px,0,px+300,90);
+  g.addColorStop(0,'rgba(0,120,237,0)');g.addColorStop(.35,'rgba(0,120,237,.85)');g.addColorStop(.5,'rgba(255,255,255,.95)');g.addColorStop(.68,'rgba(139,92,246,.8)');g.addColorStop(1,'rgba(139,92,246,0)');
+  l.fillStyle=g;l.fillRect(0,0,1100,300);
+}
+
+function draw(t){
+  x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;
+  x.clearRect(0,0,W,H);
+  const fade=1-ease(seg(t,4.45,5));
+  if(fade<=0)return;
+  x.globalAlpha=1;x.fillStyle=`rgba(0,0,0,${fade})`;x.fillRect(0,0,W,H);
+  x.translate(W/2,H/2);x.scale(S,S);
+  const push=1+.05*ease(seg(t,0,5));x.scale(push,push);   /* حرکت آرام دوربین */
+  x.globalCompositeOperation='lighter';x.globalAlpha=fade;
+  const cy=-70;
+
+  const form=ease(seg(t,.8,2.0)),dissolve=ease(seg(t,2.9,4.0));
+  glow(0,cy,520*out(seg(t,.3,2.2))+1,BLUE,.20);
+  glow(150,cy+40,420*out(seg(t,.8,2.4))+1,VIO,.14);
+
+  /* صحنه ۱: نقطه‌ی انرژی، ذرات و رگه‌های نور */
+  const core=out(seg(t,.05,.5))*(1-seg(t,1.9,2.6));
+  if(core>0){const pulse=1+.25*Math.sin(t*14);glow(0,cy,70*pulse*core+1,BLUE,.9*core);dot(0,cy,6*core,'255,255,255',core)}
+  for(const q of TRAILS){
+    const p=seg(t,.25+q.d,1.5+q.d);if(p<=0||p>=1)continue;
+    x.beginPath();
+    for(let i=0;i<=14;i++){const u=clamp(ease(p)-i*.022),r=(1-u)*760,a=q.a+u*2.2;
+      const X=Math.cos(a)*r,Y=cy+Math.sin(a)*r*.62;i?x.lineTo(X,Y):x.moveTo(X,Y)}
+    x.strokeStyle=`rgba(${q.v},${.7*Math.sin(p*Math.PI)})`;x.lineWidth=2;x.stroke();
+  }
+  for(const p of P){
+    const born=seg(t,.15+p.s*.9,.8+p.s*.9);if(born<=0)continue;
+    const a=p.a+t*(.18+.3/p.z)*(p.s>.5?1:-1);
+    const orbit=270+p.r*130;
+    let r=(60+p.r*620)*(1-form)+orbit*form;
+    r+=dissolve*(p.s*430);
+    const X=Math.cos(a)*r,Y=cy+Math.sin(a)*r*(.62-.2*form*(p.r<.5?1:0));
+    const tw=.55+.45*Math.sin(t*5+p.s*40);
+    dot(X,Y-dissolve*p.r*60,p.z*(p.z>1.45?3.6:1.7),p.v,born*tw*(p.z>1.45?.22:.8)*(1-seg(t,3.6,4.6)*.75));
+  }
+
+  /* صحنه ۲: حلقه‌ها و قوس‌های برقی */
+  const ra=form*(1-dissolve);
+  if(ra>0){
+    [[300,.34,.5,BLUE,3],[345,.55,-.35,VIO,2],[390,.22,.22,BLUE,1.4],[255,.9,-.8,VIO,1.2]].forEach(([r,flat,sp,col,lw],i)=>{
+      x.save();x.translate(0,cy);x.rotate([-.18,.34,-.05,0][i]);
+      const rr=r*(.6+.4*out(form));
+      for(let k=0;k<3;k++){const a0=t*sp*3+k*TAU/3+i;
+        x.beginPath();x.ellipse(0,0,rr,rr*flat,0,a0,a0+1.55*form);
+        x.strokeStyle=`rgba(${col},${.22*ra})`;x.lineWidth=lw*5;x.stroke();
+        x.strokeStyle=`rgba(${col},${.95*ra})`;x.lineWidth=lw;x.stroke();
+        dot(Math.cos(a0+1.55*form)*rr,Math.sin(a0+1.55*form)*rr*flat,lw*1.8,'220,235,255',ra)}
+      x.restore();
+    });
+    for(let i=0;i<72;i++){const a=i/72*TAU+t*.25,r0=218,r1=r0+(i%6?7:18);
+      x.beginPath();x.moveTo(Math.cos(a)*r0,cy+Math.sin(a)*r0);x.lineTo(Math.cos(a)*r1,cy+Math.sin(a)*r1);
+      x.strokeStyle=`rgba(${BLUE},${.3*ra})`;x.lineWidth=1.5;x.stroke()}
+    const f=Math.floor(t*18);
+    for(let k=0;k<3;k++){if(((f*7+k*13)%5)>1)continue;
+      const a0=(f*2.39+k*2.1)%TAU;x.beginPath();
+      for(let i=0;i<=9;i++){const a=a0+i*.07,r=300+Math.sin(i*12.9+f*7+k)*16;
+        const X=Math.cos(a)*r,Y=cy+Math.sin(a)*r*.62;i?x.lineTo(X,Y):x.moveTo(X,Y)}
+      x.strokeStyle=`rgba(170,205,255,${.7*ra})`;x.lineWidth=1.4;x.stroke()}
+  }
+
+  /* صحنه ۳: ظهور لوگو */
+  const lg=seg(t,1.8,3.0);
+  if(lg>0){
+    const e=out(lg);
+    makeLogo(t<3.9?ease(seg(t,2.2,3.5)):ease(seg(t,4.0,4.7)));
+    const sc=(.72+.28*e)*.78,turn=(1-e)*.9;
+    x.save();x.translate(0,cy);
+    x.globalCompositeOperation='source-over';
+    x.globalAlpha=fade*clamp(lg*1.6);
+    x.filter=lg<.75?`blur(${(1-lg/.75)*14}px)`:'none';
+    x.transform(Math.cos(turn)*sc,Math.sin(turn)*.12,0,sc,0,0);
+    x.shadowColor=`rgba(${BLUE},.9)`;x.shadowBlur=45*DPR;
+    x.drawImage(L,-550,-150);
+    x.restore();
+    /* رگه‌ی آنامورفیک */
+    const fl=Math.sin(Math.PI*seg(t,2.3,3.5));
+    if(fl>0){x.save();x.translate((seg(t,2.3,3.5)-.5)*600,cy);x.scale(1,.012);glow(0,0,800,'120,180,255',.9*fl);x.restore()}
+  }
+
+  /* صحنه ۴: امضای برند */
+  x.globalCompositeOperation='source-over';x.textAlign='center';x.textBaseline='middle';
+  const n=out(seg(t,3.0,3.7));
+  if(n>0){
+    x.globalAlpha=fade*n;x.direction='ltr';x.font='800 46px Mayon';x.fillStyle='#eef4ff';
+    const chars=[...'VEXON STORE'],gap=10+(1-n)*22;
+    const total=chars.reduce((s,c)=>s+x.measureText(c).width+gap,-gap);
+    let px=-total/2;
+    for(const c of chars){const w=x.measureText(c).width;x.fillText(c,px+w/2,95+(1-n)*14);px+=w+gap}
+    const g=x.createLinearGradient(-240,0,240,0);g.addColorStop(0,`rgba(${BLUE},0)`);g.addColorStop(.5,`rgba(${VIO},.9)`);g.addColorStop(1,`rgba(${BLUE},0)`);
+    x.fillStyle=g;x.fillRect(-240*n,138,480*n,2);
+  }
+  const fa=out(seg(t,3.35,4.0));
+  if(fa>0){x.globalAlpha=fade*fa;x.direction='rtl';x.font='500 40px Rastin';x.fillStyle='#b9c8ee';x.fillText('دنیای دیجیتال، بدون مرز',0,188+(1-fa)*14)}
+
+  /* صحنه ۵: عبور نور و ورود به سایت */
+  const sw=seg(t,4.15,4.95);
+  if(sw>0&&sw<1){x.globalCompositeOperation='lighter';x.globalAlpha=fade;
+    x.save();x.translate(-900+1800*ease(sw),0);x.rotate(.28);x.scale(.16,1);glow(0,0,820,'110,170,255',.75*Math.sin(Math.PI*sw));x.restore()}
+}
+
+
+      cv.onclick = finish;
+      const run = () => {
+        let t0 = null;
+        const step = now => {
+          if (over) return;
+          if (t0 === null) t0 = now;
+          const t = (now - t0) / 1000;
+          if (t >= 5) return finish();
+          try { draw(t); cv.style.background = 'none'; } catch (e) { return finish(); }
+          raf = requestAnimationFrame(step);
+        };
+        raf = requestAnimationFrame(step);
+      };
+      Promise.all([document.fonts.load('900 100px Mayon', 'VEXON'), document.fonts.load('500 40px Rastin', 'دنیا')]).then(run, run);
+      setTimeout(finish, 8000);
+    } catch (e) { finish(); }
+  }
+  intro(greet);
+})();
 </script>
 </body>
 </html>
