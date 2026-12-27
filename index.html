@@ -780,6 +780,9 @@ nav.tabs { margin-top: 6px; }
   @keyframes shine { 0%, 55% { left: -60%; } 90%, 100% { left: 140%; } }
 }
 @media (prefers-reduced-motion: reduce) { .dock { transition: none; } .sk i { animation: none; } }
+/* تغییر تم: فقط یک محو شدن یک‌دست */
+.theming *, .theming *::before, .theming *::after { transition: none !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s; animation-timing-function: ease-in-out; }
 </style>
 </head>
 <body>
@@ -1802,12 +1805,13 @@ function applyTheme(t) {
 $('#theme').addEventListener('click', () => {
   const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem('vexon-theme-choice', t); } catch (e) {}
-  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return applyTheme(t);
-  const r = $('#theme').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-  const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-  document.startViewTransition(() => applyTheme(t)).ready.then(() => document.documentElement.animate(
-    { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
-    { duration: 650, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }));
+  /* محو شدن نرم: عکس صفحه‌ی قبلی آرام روی صفحه‌ی جدید محو می‌شود */
+  const root = document.documentElement;
+  const swap = () => { applyTheme(t); void document.body.offsetWidth; };
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return swap();
+  root.classList.add('theming');
+  const vt = document.startViewTransition(swap);
+  vt.finished.finally(() => root.classList.remove('theming'));
 });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
   let saved = null;
